@@ -2,10 +2,16 @@ import Image from "next/image";
 import GoogleReviews from "./components/GoogleReviews";
 import LandingHeader from "./components/LandingHeader";
 import { Footer } from "./components/Shell";
-import { BUSINESS, GRADERS, FAQS } from "../lib/site";
+import { BUSINESS, FAQS } from "../lib/site";
 import styles from "./Home.module.css";
 
 export const metadata = { alternates: { canonical: "/" } };
+const graderLogos = [
+  { name: "PSA", file: "psa.svg", width: 80, height: 30, className: "psaLogo" },
+  { name: "CGC Cards", file: "cgc.svg", width: 136, height: 63, className: "cgcLogo" },
+  { name: "Beckett Grading Services (BGS)", file: "bgs.svg", width: 160, height: 31, className: "bgsLogo" },
+  { name: "TAG", file: "tag.png", width: 260, height: 96, className: "tagLogo" },
+];
 const businessData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -78,9 +84,17 @@ export default function Home() {
             </div>
             <figcaption>
               <span>We buy slabs from</span>
-              <div>
-                {GRADERS.map((grader) => (
-                  <strong key={grader}>{grader}</strong>
+              <div className={styles.graderLogos}>
+                {graderLogos.map((grader) => (
+                  <Image
+                    key={grader.file}
+                    src={`/images/graders/${grader.file}`}
+                    alt={grader.name}
+                    width={grader.width}
+                    height={grader.height}
+                    className={styles[grader.className]}
+                    unoptimized
+                  />
                 ))}
               </div>
             </figcaption>

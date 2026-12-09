@@ -163,24 +163,45 @@
   object-fit: contain;
 }
 .slab figcaption {
-  padding: 20px 28px;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: white;
+}
+.slab figcaption > span {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: none;
+}
+.graderLogos {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  width: 100%;
+  max-width: 348px;
 }
-.slab figcaption > span {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--muted);
-  max-width: 80px;
+.graderLogos img {
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+  object-fit: contain;
 }
-.slab figcaption > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 17px;
-  letter-spacing: -0.4px;
+.psaLogo { width: 60px; }
+.cgcLogo { width: 64px; }
+.bgsLogo { width: 88px; }
+.tagLogo { width: 60px; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .graderLogos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 16px;
+  }
 }
 .section {
   padding-block: 56px;
@@ -380,10 +401,6 @@
   .slab figcaption {
     padding: 16px 20px;
   }
-  .slab figcaption > div {
-    gap: 12px;
-    font-size: 15px;
-  }
   .steps {
     gap: 24px;
   }
@@ -484,21 +501,20 @@
     height: 216px;
   }
   .slab figcaption {
-    display: block;
-    align-self: center;
-    padding: 20px;
+    justify-content: center;
+    padding: 16px;
+    gap: 16px;
   }
   .slab figcaption > span {
     display: block;
     max-width: none;
-    margin-bottom: 20px;
     font-size: 12px;
   }
-  .slab figcaption > div {
+  .graderLogos {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 14px;
-    font-size: 17px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
   }
   .heroActions {
     gap: 4px;
@@ -600,9 +616,5 @@
   }
   .slab figcaption {
     padding-inline: 14px;
-  }
-  .slab figcaption > div {
-    gap: 16px 10px;
-    font-size: 16px;
   }
 }
