@@ -676,7 +676,7 @@ textarea {
 }
 .prose {
   max-width: 760px;
-  padding-block: 60px 90px;
+  padding-block: 40px 56px;
 }
 .prose h1 {
   font-size: 44px;
@@ -840,6 +840,9 @@ textarea {
   }
   .actions {
     gap: 20px;
+  }
+  .prose {
+    padding-block: 28px 40px;
   }
   .prose h1 {
     font-size: 36px;
@@ -1617,6 +1620,14 @@ textarea::placeholder {
   margin-top: 32px;
   padding-top: 24px;
 }
+.purchase-terms > h2:first-child,
+.purchase-acceptance > h2:first-child,
+.purchase-acceptance > form > h2:first-child {
+  margin-top: 0;
+}
+.purchase-items {
+  margin-block: 0;
+}
 .purchase-total {
   display: flex;
   flex-wrap: wrap;
@@ -1863,6 +1874,14 @@ textarea::placeholder {
   }
 }
 
-.account-draft-status { border-bottom:1px solid var(--line); padding-block:16px; margin-block:12px 24px; }
-.account-draft-status p { margin:0 0 8px; }
-.account-draft-status > a { margin-left:16px; }
+.account-draft-status {
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+  margin-block: 12px 24px;
+}
+.account-draft-status p {
+  margin: 0 0 8px;
+}
+.account-draft-status > a {
+  margin-left: 16px;
+}

@@ -100,12 +100,15 @@
 }
 .page :global(.panel) {
   padding: 24px 0;
-  margin-bottom: 0;
+  margin: 0;
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   background: white;
   box-shadow: none;
+}
+.page :global(.panel > :last-child) {
+  margin-bottom: 0;
 }
 .page :global(.panel > h2:first-child) {
   margin-top: 0;
@@ -201,6 +204,9 @@
   padding-block: 6px;
   background: white;
   border-bottom: 1px solid var(--line);
+}
+.page :global(.admin-grid:not(.detail-open)) .reviewNav {
+  display: none;
 }
 .reviewNav > div {
   display: flex;

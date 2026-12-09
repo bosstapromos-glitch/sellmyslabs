@@ -627,6 +627,9 @@
   .actions {
     padding-top: 20px;
   }
+  .actions :global(.button) {
+    padding-inline: 14px;
+  }
   .uploadActions {
     display: grid;
     grid-template-columns: 1fr 1fr;
