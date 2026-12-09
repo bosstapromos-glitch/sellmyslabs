@@ -284,8 +284,11 @@
 }
 .faq {
   display: grid;
-  grid-template-columns: 0.85fr 1.4fr;
-  gap: 80px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.faq h2 {
+  margin: 0;
 }
 .faq details {
   border: 0;
@@ -299,8 +302,10 @@
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  padding: 18px 0;
-  font-size: 15px;
+  align-items: center;
+  min-height: 56px;
+  padding: 16px 0;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   cursor: pointer;
@@ -312,6 +317,8 @@
 .faq summary span {
   color: var(--blue-ink);
   flex-shrink: 0;
+  font-size: 20px;
+  line-height: 24px;
 }
 .faq details[open] summary span {
   transform: rotate(45deg);
@@ -380,8 +387,7 @@
   .steps {
     gap: 24px;
   }
-  .shop,
-  .faq {
+  .shop {
     gap: 40px;
   }
 }
@@ -559,10 +565,6 @@
   .shop p,
   .shopDetails p {
     font-size: 15px;
-  }
-  .faq {
-    grid-template-columns: 1fr;
-    gap: 8px;
   }
   .faq summary {
     gap: 18px;
