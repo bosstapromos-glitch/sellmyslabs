@@ -1,6 +1,6 @@
 .root {
   --error: #9e241a;
-  max-width: 680px;
+  max-width: 720px;
   margin-inline: auto;
   font-size: 16px;
   line-height: 1.5;
@@ -10,12 +10,14 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
   margin-bottom: 16px;
+  font-weight: 650;
 }
 .root h2 {
   font-size: 22px;
   line-height: 1.3;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
+  font-weight: 650;
 }
 .root h3 {
   font-size: 16px;
@@ -47,7 +49,7 @@
   list-style: none;
   gap: 16px;
   padding: 0;
-  margin: 32px 0 20px;
+  margin: 28px 0 24px;
 }
 .progress li {
   display: flex;
@@ -178,7 +180,7 @@
 .root input:not([type="radio"]):not([type="checkbox"]),
 .root select,
 .root textarea {
-  min-height: 48px;
+  min-height: 52px;
   padding: 12px 14px;
   border-radius: 10px;
   font-size: 16px;
@@ -526,7 +528,11 @@
 }
 .saleChoices label:has(input:checked) {
   border-color: var(--blue-ink);
-  background: var(--wash);
+  background: var(--sky);
+}
+.saleChoices label:has(input:focus-visible) {
+  outline: 3px solid #a9d0ff;
+  outline-offset: 3px;
 }
 .saleChoices input {
   margin: 3px 0 0;
@@ -562,5 +568,93 @@
 @media (max-width: 480px) {
   .saleChoices {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Compact guidance leaves the first choices within reach on a phone. */
+.root aside[aria-label="Slab inspection time"] {
+  margin-block: 20px 16px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
+}
+.root aside[aria-label="Slab inspection time"] strong {
+  font-size: 13px;
+}
+.root aside[aria-label="Slab inspection time"] p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.accountDraft {
+  margin-block: 16px;
+}
+.accountDraft > p {
+  font-size: 13px;
+  margin: 4px 0;
+}
+.accountDraft :global(.hint) {
+  font-size: 12px;
+}
+.accountDraft a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.accountDraft > div {
+  padding: 12px 16px;
+  border-left: 2px solid var(--error);
+  background: #fff7f6;
+}
+.accountDraft > div p {
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .root h1 {
+    font-size: 32px;
+  }
+  .root .intro > p {
+    font-size: 15px;
+  }
+  .progress {
+    margin-block: 24px 18px;
+  }
+  .progress li {
+    gap: 6px;
+  }
+  .saleMethod {
+    margin-top: 24px;
+  }
+  .saleChoices label {
+    padding: 14px 16px;
+  }
+  .saleChoices small {
+    font-size: 13px;
+  }
+  .section {
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+  .section > p {
+    font-size: 15px;
+  }
+  .sectionHeading {
+    align-items: flex-start;
+  }
+  .required {
+    text-align: right;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .actions {
+    padding-top: 20px;
+  }
+  .uploadActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .uploadActions :global(.button) {
+    padding-inline: 10px;
+    font-size: 14px;
   }
 }

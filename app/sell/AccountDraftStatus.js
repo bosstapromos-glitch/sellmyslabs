@@ -1,3 +1,4 @@
+import styles from "./SellForm.module.css";
 export default function AccountDraftStatus({ account, disabled }) {
   if (account.loading)
     return (
@@ -6,7 +7,7 @@ export default function AccountDraftStatus({ account, disabled }) {
       </p>
     );
   return (
-    <section className="account-draft-status" aria-label="Save your draft">
+    <section className={styles.accountDraft} aria-label="Save your draft">
       {account.active || account.user ? (
         <>
           <p role="status">
@@ -24,20 +25,20 @@ export default function AccountDraftStatus({ account, disabled }) {
             </a>
           </p>
           <p className="hint">
-            Continue on another device by signing in to the same account. Photos
-            are kept for 30 days from upload.
+            Continue on any device with the same account. Photos are kept for 30
+            days.
           </p>
         </>
       ) : (
         <p>
-          To continue on another device,{" "}
+          Want to continue on another device?{" "}
           <a
             className="text-link"
             href={`/sign-in?redirect_url=${encodeURIComponent(typeof window === "undefined" ? "/sell" : window.location.pathname + window.location.search)}`}
           >
-            sign in to save this draft to your account
+            Sign in to save
           </a>
-          . You can still submit without an account.
+          . An account is optional.
         </p>
       )}
       {account.error && (

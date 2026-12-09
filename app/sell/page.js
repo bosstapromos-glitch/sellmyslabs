@@ -1,4 +1,4 @@
-import { Header, Footer } from "../components/Shell";
+import CustomerShell from "../components/CustomerShell";
 import SellForm from "./SellForm";
 export const metadata = {
   title: "Sell Cards & Sealed Products",
@@ -26,12 +26,10 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <>
-      <Header context="sell" />
+    <CustomerShell section="sell">
       <main id="main" className="wrap form-page">
         <SellForm />
       </main>
-      <Footer compact />
-    </>
+    </CustomerShell>
   );
 }

@@ -369,7 +369,7 @@ export default function SellForm() {
             Your request is with our team.
           </h1>
         </header>
-        <InspectionNotice consignment={consignment} />
+        {step !== 1 && <InspectionNotice consignment={consignment} compact />}
         <section className={styles.success} aria-live="polite">
           <p>
             We’ll reply to <strong>{draft.email}</strong>{" "}
@@ -418,16 +418,6 @@ export default function SellForm() {
             : descriptions[step]}
         </p>
       </header>
-      {ready && account.resumeDraft && (
-        <ResumeDraft
-          draft={account.resumeDraft}
-          otherCount={account.savedDraftCount - 1}
-        />
-      )}
-      <InspectionNotice consignment={consignment} />
-      {ready && !account.resumeDraft && (
-        <AccountDraftStatus account={account} disabled={working} />
-      )}
       <ol className={styles.progress} aria-label="Request progress">
         {stages.map((label, index) => (
           <li
@@ -440,6 +430,16 @@ export default function SellForm() {
           </li>
         ))}
       </ol>
+      {ready && account.resumeDraft && (
+        <ResumeDraft
+          draft={account.resumeDraft}
+          otherCount={account.savedDraftCount - 1}
+        />
+      )}
+      {step !== 1 && <InspectionNotice consignment={consignment} compact />}
+      {ready && !account.resumeDraft && (
+        <AccountDraftStatus account={account} disabled={working} />
+      )}
       {step < 2 && (
         <p className={styles.hint}>
           All fields are required unless marked optional.
@@ -855,11 +855,8 @@ export default function SellForm() {
                   <span className={styles.required}>At least 1 required</span>
                 </div>
                 <p>
-                  Show the front and back of your cards, or the packaging and
-                  seals. Keep labels in focus and avoid glare. You can attach up
-                  to {MAX_SUBMISSION_PHOTOS} photos per request, so each slab
-                  can have its own photo. Photos upload privately as you add
-                  them.
+                  Show the front and back, with labels in focus and no glare.
+                  For sealed products, include the packaging and seals.
                 </p>
                 <div className={styles.uploadActions}>
                   <button
@@ -906,7 +903,7 @@ export default function SellForm() {
                 <p className={styles.hint} role="status">
                   {preparing
                     ? `Uploading photo ${photoProgress?.current || 1} of ${photoProgress?.total || 1}…`
-                    : `${photos.length} of ${MAX_SUBMISSION_PHOTOS} photos uploaded. JPG, PNG, WebP or iPhone HEIC.`}
+                    : `${photos.length} of ${MAX_SUBMISSION_PHOTOS} photos uploaded privately. JPG, PNG, WebP or iPhone HEIC.`}
                 </p>
                 {!!photos.length && (
                   <PhotoList

@@ -1,4 +1,4 @@
-import { Header, Footer } from "../../../components/Shell";
+import CustomerShell from "../../../components/CustomerShell";
 import { db } from "../../../../lib/db";
 import { consignmentId } from "../../../../lib/consignment-token";
 import {
@@ -31,8 +31,7 @@ export default async function Page({ params }) {
     failed = true;
   }
   return (
-    <>
-      <Header context="seller" />
+    <CustomerShell section="offer">
       <main id="main" className="wrap purchase-page">
         {offer ? (
           <ConsignmentReview token={token} initialOffer={offer} />
@@ -53,7 +52,6 @@ export default async function Page({ params }) {
           </>
         )}
       </main>
-      <Footer compact />
-    </>
+    </CustomerShell>
   );
 }

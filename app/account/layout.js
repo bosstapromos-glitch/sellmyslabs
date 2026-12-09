@@ -1,4 +1,4 @@
-import { Header, Footer } from "../components/Shell";
+import CustomerShell from "../components/CustomerShell";
 export const metadata = {
   title: "Your requests",
   robots: { index: false, follow: false, nosnippet: true },
@@ -10,11 +10,5 @@ export const metadata = {
   },
 };
 export default function Layout({ children }) {
-  return (
-    <>
-      <Header context="account" />
-      {children}
-      <Footer compact />
-    </>
-  );
+  return <CustomerShell section="account">{children}</CustomerShell>;
 }

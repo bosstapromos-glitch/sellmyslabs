@@ -1,4 +1,4 @@
-import { Header, Footer } from "../../components/Shell";
+import CustomerShell from "../../components/CustomerShell";
 import { db } from "../../../lib/db";
 import { purchaseId } from "../../../lib/purchase-token";
 import {
@@ -33,10 +33,9 @@ export default async function Page({ params, searchParams }) {
     unavailable = true;
   }
   return (
-    <>
-      <Header context="seller" />
+    <CustomerShell section="offer">
       <main id="main" className="wrap purchase-page">
-        {fromAccount && (
+        {fromAccount && !offer && (
           <a className="plain-button" href="/account">
             ← Your requests
           </a>
@@ -61,7 +60,6 @@ export default async function Page({ params, searchParams }) {
           </>
         )}
       </main>
-      <Footer compact />
-    </>
+    </CustomerShell>
   );
 }

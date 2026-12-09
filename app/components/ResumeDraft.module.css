@@ -5,8 +5,8 @@
   gap: 24px;
   margin: 24px 0 32px;
   padding: 24px;
-  background: var(--wash);
-  border: 1px solid var(--line);
+  background: var(--sky);
+  border: 1px solid #d1e3fa;
   border-radius: 12px;
 }
 .resume h2 {

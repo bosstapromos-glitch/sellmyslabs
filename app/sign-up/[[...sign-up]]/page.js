@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { Header, Footer } from "../../components/Shell";
+import CustomerShell from "../../components/CustomerShell";
 import AccountAuth from "../../components/AccountAuth";
 import { getIdentity, clerkConfigured } from "../../../lib/identity";
 import { signedIn } from "../../../lib/security";
@@ -16,8 +16,7 @@ export default async function Page() {
   if (await signedIn()) redirect("/admin");
   if (await getIdentity()) redirect("/account");
   return (
-    <>
-      <Header context="seller" />
+    <CustomerShell section="auth">
       <main id="main" className={styles.auth}>
         {clerkConfigured() ? (
           <Suspense fallback={<p role="status">Loading sign-up…</p>}>
@@ -43,7 +42,6 @@ export default async function Page() {
           without one.
         </p>
       </main>
-      <Footer compact />
-    </>
+    </CustomerShell>
   );
 }
