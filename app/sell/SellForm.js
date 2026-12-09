@@ -37,16 +37,7 @@ import {
 } from "../../lib/photo-selection";
 
 const stages = ["Your items", "Contact", "Review"];
-const titles = [
-  "What would you like to sell?",
-  "Your contact details.",
-  "Review your request.",
-];
-const descriptions = [
-  "Add your items and photos. There’s no obligation to sell.",
-  "We’ll email you with an offer or an update.",
-  "Check your items, photos and contact details before sending.",
-];
+const titles = ["Your collection", "Contact details", "Review your request"];
 
 export default function SellForm() {
   const [draft, setDraft] = useState(emptyDraft);
@@ -400,13 +391,9 @@ export default function SellForm() {
   return (
     <div className={styles.root}>
       <header className={styles.intro}>
-        <span className="eyebrow">
-          {consignment ? "REQUEST CONSIGNMENT" : "REQUEST AN OFFER"}
-        </span>
         <h1 ref={heading} tabIndex={-1}>
           {titles[step]}
         </h1>
-        {step !== 1 && <p>{descriptions[step]}</p>}
       </header>
       <ol className={styles.progress} aria-label="Request progress">
         {stages.map((label, index) => (
@@ -463,7 +450,7 @@ export default function SellForm() {
                     />
                     <span>
                       <strong>Sell directly</strong>
-                      <small>Get a purchase offer from our shop.</small>
+                      <small>Get a purchase offer.</small>
                     </span>
                   </label>
                   <label>
@@ -476,7 +463,7 @@ export default function SellForm() {
                     />
                     <span>
                       <strong>Consign with us</strong>
-                      <small>We sell for you in-store and on eBay.</small>
+                      <small>We sell for you.</small>
                     </span>
                   </label>
                 </div>

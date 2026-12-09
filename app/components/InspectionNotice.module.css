@@ -20,3 +20,20 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.notice.compact {
+  padding: 12px 14px;
+  margin-block: 16px;
+  border: 0;
+  border-radius: 8px;
+}
+.notice.compact p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notice.compact strong {
+  display: inline;
+  font-size: inherit;
+  font-weight: 600;
+}

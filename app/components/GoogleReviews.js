@@ -87,9 +87,6 @@ export default function GoogleReviews() {
                 </p>
               )}
               <div className={styles.author}>
-                <span className={styles.avatar} aria-hidden="true">
-                  {review.author.slice(0, 1).toUpperCase()}
-                </span>
                 <div>
                   <strong>{review.author}</strong>
                   <time dateTime={review.date}>{date(review.date)}</time>

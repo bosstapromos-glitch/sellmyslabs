@@ -6,18 +6,18 @@
   line-height: 1.5;
 }
 .root h1 {
-  font-size: clamp(30px, 4.5vw, 40px);
+  font-size: clamp(28px, 4.5vw, 34px);
   line-height: 1.12;
   letter-spacing: -0.035em;
   margin-bottom: 16px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .root h2 {
   font-size: 22px;
   line-height: 1.3;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .root h3 {
   font-size: 16px;
@@ -49,7 +49,7 @@
   list-style: none;
   gap: 16px;
   padding: 0;
-  margin: 28px 0 24px;
+  margin: 20px 0 24px;
 }
 .progress li {
   display: flex;
@@ -182,6 +182,7 @@
 .root textarea {
   min-height: 52px;
   padding: 12px 14px;
+  border-color: #b4bfcd;
   border-radius: 10px;
   font-size: 16px;
   line-height: 1.5;
@@ -499,12 +500,12 @@
 .saleMethod {
   border: 0;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 20px 0 0;
 }
 .saleMethod legend {
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .saleChoices {
   display: grid;
@@ -559,27 +560,7 @@
   font-weight: 600;
   color: var(--blue-ink);
 }
-@media (max-width: 480px) {
-  .saleChoices {
-    grid-template-columns: 1fr;
-  }
-}
 
-/* Compact guidance leaves the first choices within reach on a phone. */
-.root aside[aria-label="Slab inspection time"] {
-  margin-block: 20px 16px;
-  padding: 14px 16px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--wash);
-}
-.root aside[aria-label="Slab inspection time"] strong {
-  font-size: 13px;
-}
-.root aside[aria-label="Slab inspection time"] p {
-  font-size: 13px;
-  margin-top: 4px;
-}
 .accountDraft {
   margin-block: 16px;
 }
@@ -604,7 +585,7 @@
 }
 @media (max-width: 600px) {
   .root h1 {
-    font-size: 32px;
+    font-size: 30px;
   }
   .root .intro > p {
     font-size: 15px;
@@ -616,10 +597,14 @@
     gap: 6px;
   }
   .saleMethod {
-    margin-top: 24px;
+    margin-top: 20px;
   }
   .saleChoices label {
-    padding: 14px 16px;
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .saleChoices strong {
+    font-size: 14px;
   }
   .saleChoices small {
     font-size: 13px;

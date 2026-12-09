@@ -627,7 +627,7 @@ export default function Workspace({ authenticated }) {
                 >
                   <div className="field-grid">
                     {!consignment && (
-                      <label className="field">
+                      <label className="field full">
                         Total offer (USD)
                         <input
                           id="direct-offer-price"
@@ -651,31 +651,6 @@ export default function Workspace({ authenticated }) {
                         />
                       </label>
                     )}
-                    <label className="field">
-                      Status
-                      <select
-                        value={status}
-                        onChange={(e) => {
-                          setStatus(e.target.value);
-                          setSaved(false);
-                        }}
-                      >
-                        {((consignment &&
-                          !CONSIGNMENT_MANUAL_STATUSES.includes(status)) ||
-                          (!consignment &&
-                            PURCHASE_RESPONSE_STATUSES.includes(status))) && (
-                          <option value={status} disabled>
-                            {status}
-                          </option>
-                        )}
-                        {(consignment
-                          ? CONSIGNMENT_MANUAL_STATUSES
-                          : STATUSES
-                        ).map((v) => (
-                          <option key={v}>{v}</option>
-                        ))}
-                      </select>
-                    </label>
                     {!consignment && (
                       <div className="full">
                         <OfferContext
@@ -702,27 +677,64 @@ export default function Workspace({ authenticated }) {
                         />
                       </div>
                     )}
-                    <label className="field full">
-                      Private notes
-                      <textarea
-                        maxLength={10000}
-                        value={notes}
-                        onChange={(e) => {
-                          setNotes(e.target.value);
-                          setSaved(false);
-                        }}
-                      />
-                    </label>
                   </div>
+                  <details
+                    className={styles.internal}
+                    open={consignment || undefined}
+                  >
+                    <summary>
+                      Status & private notes <span>{status}</span>
+                    </summary>
+                    <div className="field-grid">
+                      <label className="field">
+                        Status
+                        <select
+                          value={status}
+                          onChange={(e) => {
+                            setStatus(e.target.value);
+                            setSaved(false);
+                          }}
+                        >
+                          {((consignment &&
+                            !CONSIGNMENT_MANUAL_STATUSES.includes(status)) ||
+                            (!consignment &&
+                              PURCHASE_RESPONSE_STATUSES.includes(status))) && (
+                            <option value={status} disabled>
+                              {status}
+                            </option>
+                          )}
+                          {(consignment
+                            ? CONSIGNMENT_MANUAL_STATUSES
+                            : STATUSES
+                          ).map((v) => (
+                            <option key={v}>{v}</option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="field full">
+                        Private notes
+                        <textarea
+                          maxLength={10000}
+                          value={notes}
+                          onChange={(e) => {
+                            setNotes(e.target.value);
+                            setSaved(false);
+                          }}
+                        />
+                      </label>
+                    </div>
+                    <p className="hint">
+                      Status appears in the customer’s account. Notes stay
+                      private.
+                    </p>
+                  </details>
                 </fieldset>
                 <p className="hint" id="offer-help">
                   {consignment
-                    ? "Status updates appear in the customer’s account. Private notes stay private. Acceptances are recorded in Consignment approvals above."
+                    ? "Use Consignment approvals to send arrangements and buyer offers."
                     : normalizedOffer && normalizedOffer !== null
-                      ? `Changes to the price, seller message or sales photos email the offer to ${selected.email}, with a private copy to you.`
-                      : "Add a price when you’re ready to email the offer. Messages and sales photos can be saved as a draft."}{" "}
-                  {!consignment &&
-                    "Private notes stay private. Status updates appear in the customer’s account."}
+                      ? `Price, message or photo changes email this offer to ${selected.email}. You’ll receive a copy.`
+                      : "Add a price to send an offer. Messages and photos can be saved as a draft."}
                 </p>
                 <div className={styles.saveBar}>
                   {changedOffer && (

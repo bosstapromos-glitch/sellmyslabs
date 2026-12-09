@@ -16,7 +16,6 @@ export default function AccountOverview({
     <main id="main" className={`wrap ${styles.page}`}>
       <div className={styles.heading}>
         <div>
-          <p className={styles.eyebrow}>Your collection, in one place</p>
           <h1>Your requests</h1>
           <p className={styles.muted}>
             {identity.email || "Verify your email to view your requests."}

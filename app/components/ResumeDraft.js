@@ -5,7 +5,7 @@ export default function ResumeDraft({ draft, otherCount = 0 }) {
   return (
     <section className={styles.resume} aria-labelledby="resume-draft-heading">
       <div>
-        <h2 id="resume-draft-heading">Pick up where you left off.</h2>
+        <h2 id="resume-draft-heading">Saved draft</h2>
         <h3>{draft.title}</h3>
         <p>
           {draft.photoCount} photo{draft.photoCount === 1 ? "" : "s"} ·{" "}
@@ -13,7 +13,6 @@ export default function ResumeDraft({ draft, otherCount = 0 }) {
             Saved {journeyTime(draft.updatedAt)} MT
           </time>
         </p>
-        <p>Your saved details and available photos are ready to continue.</p>
       </div>
       <div className={styles.actions}>
         <a className="button" href={`/sell?draft=${draft.id}`}>
