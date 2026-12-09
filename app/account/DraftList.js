@@ -26,7 +26,7 @@ export default function DraftList({ drafts }) {
                           {journeyTime(draft.updatedAt)} MT
                         </p>
                       </div>
-                      <span className="text-link">Continue draft →</span>
+                      <span className="text-link">Continue draft</span>
                     </Link>
                   </li>
                 ))}

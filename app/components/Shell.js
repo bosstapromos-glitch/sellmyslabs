@@ -21,7 +21,7 @@ export function Header({ context }) {
               rel={context === "owner" ? "noopener noreferrer" : undefined}
             >
               {context === "owner"
-                ? "View website ↗"
+                ? "View website"
                 : context === "account"
                   ? "New request"
                   : "Need help?"}

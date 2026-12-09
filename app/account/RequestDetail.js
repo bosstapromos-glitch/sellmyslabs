@@ -17,7 +17,7 @@ export default function RequestDetail({ request, id }) {
   return (
     <main id="main" className={`wrap ${styles.page}`}>
       <Link className="plain-button" href="/account">
-        ← Your requests
+        Your requests
       </Link>
       <div className={styles.heading}>
         <div>

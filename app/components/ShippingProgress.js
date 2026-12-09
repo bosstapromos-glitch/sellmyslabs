@@ -52,7 +52,7 @@ export default function ShippingProgress({ shipment }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Track package ↗
+            Track package
           </a>
         </div>
       )}

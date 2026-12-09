@@ -133,7 +133,7 @@ function PhotoViewer({
             disabled={number === 1}
             onClick={onPrevious}
           >
-            ← Previous
+            Previous
           </button>
           <button
             type="button"
@@ -141,7 +141,7 @@ function PhotoViewer({
             disabled={number === total}
             onClick={onNext}
           >
-            Next →
+            Next
           </button>
         </div>
       )}
@@ -159,6 +159,7 @@ export default function PhotoReview({ id, photos }) {
   const source = (index) => `/api/admin/photo?id=${id}&index=${index}`;
   return (
     <section
+      id="review-photos"
       className="owner-photo-review"
       aria-labelledby="owner-photos-heading"
     >

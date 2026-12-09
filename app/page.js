@@ -70,15 +70,12 @@ export default function Home() {
             </p>
             <div className={styles.heroActions}>
               <a className="button" href="/sell">
-                Start your request <span aria-hidden="true">→</span>
+                Start your request
               </a>
               <a className={styles.quietLink} href="#how-it-works">
-                How it works <span aria-hidden="true">↓</span>
+                How it works
               </a>
             </div>
-            <p className={styles.reassurance}>
-              Start with photos. No obligation to sell.
-            </p>
             <aside
               className={styles.inspection}
               aria-label="Slab inspection time"
@@ -119,10 +116,6 @@ export default function Home() {
           <div className={styles.sectionIntro}>
             <p className={styles.eyebrow}>Two ways to sell</p>
             <h2 id="ways-heading">Choose what works for you.</h2>
-            <p>
-              One collection or a few favorites. You stay in control of the next
-              step.
-            </p>
           </div>
           <div className={styles.paths}>
             <article>
@@ -133,7 +126,7 @@ export default function Home() {
                 then accept, decline or suggest a different price.
               </p>
               <a className={styles.quietLink} href="/sell">
-                Request a purchase offer <span aria-hidden="true">→</span>
+                Request a purchase offer
               </a>
             </article>
             <article>
@@ -144,7 +137,7 @@ export default function Home() {
                 review the arrangement and buyer offers in your account.
               </p>
               <a className={styles.quietLink} href="/consignment">
-                See consignment rates <span aria-hidden="true">→</span>
+                See consignment rates
               </a>
             </article>
           </div>
@@ -186,15 +179,6 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <div className={styles.resume}>
-              <p>
-                Already started? Your saved requests and offers are in your
-                account.
-              </p>
-              <a className={styles.quietLink} href="/sign-in">
-                Sign in to continue <span aria-hidden="true">→</span>
-              </a>
-            </div>
           </div>
         </section>
 
@@ -212,7 +196,7 @@ export default function Home() {
               review it.
             </p>
             <a className={styles.quietLink} href={`mailto:${BUSINESS.email}`}>
-              Email our team <span aria-hidden="true">→</span>
+              Email our team
             </a>
           </div>
           <address className={styles.shopDetails}>
@@ -228,7 +212,7 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              Find us on Google <span aria-hidden="true">↗</span>
+              Find us on Google
             </a>
           </address>
         </section>
@@ -270,7 +254,7 @@ export default function Home() {
             </p>
           </div>
           <a className={styles.quietLink} href="/card-shows">
-            Browse card shows <span aria-hidden="true">→</span>
+            Browse card shows
           </a>
         </section>
 
@@ -281,7 +265,7 @@ export default function Home() {
               A few details and clear photos are all you need to get started.
             </p>
             <a className="button" href="/sell">
-              Start your request <span aria-hidden="true">→</span>
+              Start your request
             </a>
           </div>
         </section>

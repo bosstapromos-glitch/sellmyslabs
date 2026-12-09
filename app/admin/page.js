@@ -1,4 +1,5 @@
-import { Header, Footer } from "../components/Shell";
+import CustomerShell from "../components/CustomerShell";
+import styles from "./Admin.module.css";
 import { signedIn } from "../../lib/security";
 import Workspace from "./Workspace";
 import { getIdentity } from "../../lib/identity";
@@ -13,14 +14,11 @@ export default async function Page() {
   if (identity && !identity.isOwner) redirect("/account");
   const authenticated = await signedIn();
   return (
-    <>
-      <Header context="owner" />
-      <main className="wrap admin-page" id="main">
-        <span className="eyebrow">SELLMYSLABS</span>
+    <CustomerShell section="owner">
+      <main className={`wrap admin-page ${styles.page}`} id="main">
         <h1>{authenticated ? "Submission inbox" : "Sign in"}</h1>
         <Workspace authenticated={authenticated} />
       </main>
-      <Footer compact />
-    </>
+    </CustomerShell>
   );
 }

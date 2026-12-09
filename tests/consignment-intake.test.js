@@ -21,6 +21,8 @@ test("sale preference survives drafts; legacy requests stay direct and unsupport
     ...emptyDraft(),
     id: randomUUID(),
     name: "Test Seller",
+    phone: "2085550123",
+    contactPreference: "text",
     email: "test@example.com",
     consent: true,
     cards: [
@@ -97,6 +99,8 @@ test("real submission handlers preserve direct and consignment choices for guest
           id,
           saleMethod,
           name: "Test Seller",
+          phone: "2085550123",
+          contactPreference: "text",
           email: "test@example.com",
           consent: true,
           cards: [
@@ -143,10 +147,13 @@ test("real submission handlers preserve direct and consignment choices for guest
           JSON.stringify(await response.json()),
         );
         const [row] = await sql.query(
-          "SELECT sale_method,customer_user_id FROM submissions WHERE id=$1",
+          "SELECT sale_method,customer_user_id,contact_preference,phone,email FROM submissions WHERE id=$1",
           [id],
         );
         assert.equal(row.sale_method, saleMethod);
+        assert.equal(row.contact_preference, "text");
+        assert.equal(row.phone, "2085550123");
+        assert.equal(row.email, "test@example.com");
         assert.equal(row.customer_user_id, account ? identity.id : null);
         if (saleMethod === "consignment") {
           const [saved] = await sql.query(SAVE_OFFER_SQL, [

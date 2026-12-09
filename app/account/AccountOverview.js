@@ -75,7 +75,7 @@ export default function AccountOverview({
                         offer
                       </span>
                     )}
-                    <span className="text-link">View request →</span>
+                    <span className="text-link">View request</span>
                   </div>
                 </Link>
               </li>
@@ -88,7 +88,7 @@ export default function AccountOverview({
                   className="plain-button"
                   href={`/account?page=${page - 1}`}
                 >
-                  ← Previous
+                  Previous
                 </Link>
               )}
               <span>Page {page}</span>
@@ -97,7 +97,7 @@ export default function AccountOverview({
                   className="plain-button"
                   href={`/account?page=${page + 1}`}
                 >
-                  Next →
+                  Next
                 </Link>
               )}
             </nav>

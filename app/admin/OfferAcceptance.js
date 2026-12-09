@@ -73,10 +73,10 @@ export default function OfferAcceptance({
               rel="noopener noreferrer"
             >
               {acceptance.response
-                ? "View response record ↗"
+                ? "View response record"
                 : acceptance.accepted_at
-                  ? "View acceptance record ↗"
-                  : "View seller’s offer ↗"}
+                  ? "View acceptance record"
+                  : "View seller’s offer"}
             </a>
             <button
               type="button"
@@ -154,7 +154,6 @@ export default function OfferAcceptance({
                   {new Date(
                     record.responded_at || record.accepted_at,
                   ).toLocaleDateString()}{" "}
-                  ↗
                 </a>
               </li>
             ))}

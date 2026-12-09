@@ -123,11 +123,8 @@
   font-weight: 600;
   color: var(--blue-ink);
 }
-.home .reassurance {
-  font-size: 13px;
-  margin: 12px 0 28px;
-}
 .inspection {
+  margin-top: 24px;
   padding: 16px 0 0;
   border-top: 1px solid var(--line);
 }
@@ -247,22 +244,6 @@
 .steps p {
   margin-bottom: 0;
 }
-.resume {
-  border-top: 1px solid #d4e0ed;
-  margin-top: 40px;
-  padding-top: 22px;
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: center;
-}
-.resume p {
-  margin: 0;
-  font-size: 14px;
-}
-.resume a {
-  flex-shrink: 0;
-}
 .shop {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -291,54 +272,6 @@
 .reviews {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-}
-.reviews :global(.section.wrap) {
-  padding: 64px 40px;
-  max-width: 1180px;
-}
-.reviews :global(.reviews-heading) {
-  align-items: flex-start;
-}
-.reviews :global(.reviews-heading h2) {
-  margin-bottom: 12px;
-}
-.reviews :global(.reviews-heading .button) {
-  background: none;
-  border: 0;
-  color: var(--blue-ink);
-  padding-inline: 0;
-  min-height: 44px;
-}
-.reviews :global(.google-review-grid) {
-  gap: 28px;
-}
-.reviews :global(.google-review) {
-  padding: 24px 0 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-}
-.reviews :global(.review-avatar) {
-  display: none;
-}
-.reviews :global(.review-author) {
-  font-size: 14px;
-  min-height: 22px;
-}
-.reviews :global(.review-stars) {
-  font-size: 13px;
-  margin-top: 10px;
-}
-.reviews :global(.google-review blockquote) {
-  font-size: 15px;
-}
-.reviews :global(.hint) {
-  font-size: 12px;
-  max-width: 700px;
-}
-.reviews :global(.more-reviews summary) {
-  min-height: 52px;
 }
 .faq {
   display: grid;
@@ -448,9 +381,6 @@
   .steps {
     gap: 24px;
   }
-  .reviews :global(.section.wrap) {
-    padding-inline: 28px;
-  }
 }
 @media (max-width: 760px) {
   .container {
@@ -548,12 +478,8 @@
     justify-content: center;
   }
   .heroActions :global(.button) {
-    justify-content: space-between;
+    justify-content: center;
     padding-inline: 20px;
-  }
-  .home .reassurance {
-    text-align: center;
-    margin: 4px 0 24px;
   }
   .inspection {
     padding-top: 16px;
@@ -623,13 +549,6 @@
   .steps p {
     font-size: 15px;
   }
-  .resume {
-    margin-top: 28px;
-    padding-top: 20px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
   .shop {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -638,16 +557,6 @@
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 24px 0 0;
-  }
-  .reviews :global(.section.wrap) {
-    padding: 48px 22px;
-  }
-  .reviews :global(.google-review-grid) {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .reviews :global(.reviews-heading) {
-    gap: 8px;
   }
   .faq {
     grid-template-columns: 1fr;
@@ -671,7 +580,7 @@
   }
   .final :global(.button) {
     width: 100%;
-    justify-content: space-between;
+    justify-content: center;
   }
 }
 @media (max-width: 360px) {
@@ -689,8 +598,5 @@
   }
   .slab figcaption > div {
     gap: 16px 10px;
-  }
-  .reviews :global(.google-review-grid) {
-    grid-template-columns: 1fr;
   }
 }

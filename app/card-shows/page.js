@@ -40,7 +40,7 @@ export default async function CardShows({ searchParams }) {
       <main id="main" className={`wrap ${styles.page}`}>
         <div className={styles.intro}>
           <a href="/" className={styles.back}>
-            ← SellMySlabs
+            SellMySlabs
           </a>
           <p className={styles.eyebrow}>THE COLLECTOR COMMUNITY</p>
           <h1>Find your next card show.</h1>
@@ -178,7 +178,7 @@ export default async function CardShows({ searchParams }) {
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            Show website ↗
+                            Show website
                             <span className={styles.srOnly}>
                               {" "}
                               for {show.title}
@@ -191,7 +191,7 @@ export default async function CardShows({ searchParams }) {
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            Directions ↗
+                            Directions
                             <span className={styles.srOnly}>
                               {" "}
                               to {show.title}

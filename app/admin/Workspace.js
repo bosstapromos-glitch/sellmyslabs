@@ -4,6 +4,7 @@ import { requestJSON } from "../../lib/request-json";
 import { hasOwnerEdits, hasSellerContextEdits } from "../../lib/owner-edits";
 import useUnsavedChanges from "../components/useUnsavedChanges";
 import OfferEmailStatus from "./OfferEmailStatus";
+import styles from "./Admin.module.css";
 import {
   CONSIGNMENT_MANUAL_STATUSES,
   saleMethodLabel,
@@ -467,14 +468,31 @@ export default function Workspace({ authenticated }) {
           aria-label="Request details"
           aria-busy={loading}
         >
-          <button
-            type="button"
-            className="button quiet back-to-inbox"
-            onClick={backToInbox}
-            disabled={busy}
-          >
-            ← Inbox
-          </button>
+          <nav className={styles.reviewNav} aria-label="Review submission">
+            <button
+              type="button"
+              className="plain-button back-to-inbox"
+              aria-label="Back to inbox"
+              onClick={backToInbox}
+              disabled={busy}
+            >
+              Inbox
+            </button>
+            {selected && !loading && (
+              <div>
+                <a href="#review-items">Items</a>
+                <a href="#review-photos">Photos</a>
+                <a
+                  className={styles.offerLink}
+                  href={
+                    consignment ? "#consignment-approvals" : "#offer-editor"
+                  }
+                >
+                  {consignment ? "Approvals" : "Offer"}{" "}
+                </a>
+              </div>
+            )}
+          </nav>
           {loading ? (
             <p className="panel" role="status">
               Opening request…
@@ -496,14 +514,6 @@ export default function Workspace({ authenticated }) {
                 </span>
                 <div className="request-heading">
                   <h2>{selected.seller_name}</h2>
-                  <a
-                    className="text-link"
-                    href={
-                      consignment ? "#consignment-approvals" : "#offer-editor"
-                    }
-                  >
-                    {consignment ? "Consignment approvals ↓" : "Go to offer ↓"}
-                  </a>
                 </div>
                 <p>
                   <a className="text-link" href={`mailto:${selected.email}`}>
@@ -516,6 +526,31 @@ export default function Workspace({ authenticated }) {
                     </>
                   )}
                 </p>
+                {selected.contact_preference && (
+                  <p className={styles.contactPreference}>
+                    Preferred contact:{" "}
+                    <strong>
+                      {
+                        { call: "Phone call", text: "Text", email: "Email" }[
+                          selected.contact_preference
+                        ]
+                      }
+                    </strong>
+                    {selected.contact_preference === "text" &&
+                      selected.phone && (
+                        <>
+                          {" "}
+                          ·{" "}
+                          <a
+                            className="text-link"
+                            href={`sms:${selected.phone}`}
+                          >
+                            Text seller
+                          </a>
+                        </>
+                      )}
+                  </p>
+                )}
                 <p className="hint">
                   Received {new Date(selected.created_at).toLocaleString()}
                 </p>
@@ -531,7 +566,7 @@ export default function Workspace({ authenticated }) {
                   </p>
                 )}
               </div>
-              <div className="panel">
+              <div className="panel" id="review-items">
                 <h2>Items to review</h2>
                 {selected.cards.map((c, i) => (
                   <div className="review-row" key={i}>
@@ -591,6 +626,31 @@ export default function Workspace({ authenticated }) {
                   className="form-fields"
                 >
                   <div className="field-grid">
+                    {!consignment && (
+                      <label className="field">
+                        Total offer (USD)
+                        <input
+                          id="direct-offer-price"
+                          inputMode="decimal"
+                          aria-invalid={
+                            error === OFFER_PRICE_ERROR || undefined
+                          }
+                          aria-describedby={
+                            error === OFFER_PRICE_ERROR
+                              ? "offer-error offer-help"
+                              : "offer-help"
+                          }
+                          value={offer}
+                          maxLength={20}
+                          onChange={(e) => {
+                            setOffer(e.target.value);
+                            if (error === OFFER_PRICE_ERROR) setError("");
+                            setSaved(false);
+                          }}
+                          placeholder="0.00"
+                        />
+                      </label>
+                    )}
                     <label className="field">
                       Status
                       <select
@@ -616,31 +676,6 @@ export default function Workspace({ authenticated }) {
                         ))}
                       </select>
                     </label>
-                    {!consignment && (
-                      <label className="field">
-                        Total offer (USD)
-                        <input
-                          id="direct-offer-price"
-                          inputMode="decimal"
-                          aria-invalid={
-                            error === OFFER_PRICE_ERROR || undefined
-                          }
-                          aria-describedby={
-                            error === OFFER_PRICE_ERROR
-                              ? "offer-error offer-help"
-                              : "offer-help"
-                          }
-                          value={offer}
-                          maxLength={20}
-                          onChange={(e) => {
-                            setOffer(e.target.value);
-                            if (error === OFFER_PRICE_ERROR) setError("");
-                            setSaved(false);
-                          }}
-                          placeholder="Optional"
-                        />
-                      </label>
-                    )}
                     {!consignment && (
                       <div className="full">
                         <OfferContext
@@ -689,18 +724,33 @@ export default function Workspace({ authenticated }) {
                   {!consignment &&
                     "Private notes stay private. Status updates appear in the customer’s account."}
                 </p>
-                <button
-                  className="button"
-                  disabled={busy || !ownerUnsaved || consignmentDirty}
-                >
-                  {busy
-                    ? preparingPhotos
-                      ? "Preparing photos…"
-                      : "Saving…"
-                    : changedOffer
-                      ? "Save & email offer"
-                      : "Save changes"}
-                </button>
+                <div className={styles.saveBar}>
+                  {changedOffer && (
+                    <div className={styles.saveSummary}>
+                      <strong>
+                        $
+                        {Number(normalizedOffer).toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}{" "}
+                        total offer
+                      </strong>
+                      <span>To {selected.seller_name}</span>
+                    </div>
+                  )}
+                  <button
+                    className="button"
+                    disabled={busy || !ownerUnsaved || consignmentDirty}
+                  >
+                    {busy
+                      ? preparingPhotos
+                        ? "Preparing photos…"
+                        : "Saving…"
+                      : changedOffer
+                        ? "Save & email offer"
+                        : "Save changes"}
+                  </button>
+                </div>
                 {error && (
                   <div
                     className="error"

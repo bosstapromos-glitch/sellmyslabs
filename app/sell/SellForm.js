@@ -39,7 +39,7 @@ import {
 const stages = ["Your items", "Contact", "Review"];
 const titles = [
   "What would you like to sell?",
-  "Where should we send your offer?",
+  "Your contact details.",
   "Review your request.",
 ];
 const descriptions = [
@@ -66,7 +66,6 @@ export default function SellForm() {
   const [expandedItem, setExpandedItem] = useState(0);
   const [importing, setImporting] = useState(false);
   const [reference, setReference] = useState("");
-  const [restored, setRestored] = useState(false);
   const [draftAvailable, setDraftAvailable] = useState(true);
   const form = useRef(null);
   const heading = useRef(null);
@@ -83,7 +82,6 @@ export default function SellForm() {
     onRestore: (data, loaded, expired) => {
       setDraft(data);
       setPhotos(loaded);
-      setRestored(true);
       setStep(0);
       setErrors({});
       setError("");
@@ -145,12 +143,10 @@ export default function SellForm() {
       )
         saved.saleMethod = "consignment";
       setDraft(saved);
-      setRestored(hasDraftContent(saved));
       try {
         const result = await loadDraftPhotos(saved.id);
         if (!active) return;
         setPhotos(result.photos);
-        if (result.photos.length) setRestored(true);
         if (result.expired)
           setDraftNotice(
             `${result.expired} saved photo${result.expired === 1 ? " is" : "s are"} expired or unavailable. Your item details are still here; please add those photos again.`,
@@ -408,15 +404,9 @@ export default function SellForm() {
           {consignment ? "REQUEST CONSIGNMENT" : "REQUEST AN OFFER"}
         </span>
         <h1 ref={heading} tabIndex={-1}>
-          {consignment && step === 1
-            ? "Where should we send updates?"
-            : titles[step]}
+          {titles[step]}
         </h1>
-        <p>
-          {consignment && step === 1
-            ? "We’ll email you about your consignment request."
-            : descriptions[step]}
-        </p>
+        {step !== 1 && <p>{descriptions[step]}</p>}
       </header>
       <ol className={styles.progress} aria-label="Request progress">
         {stages.map((label, index) => (
@@ -439,18 +429,6 @@ export default function SellForm() {
       {step !== 1 && <InspectionNotice consignment={consignment} compact />}
       {ready && !account.resumeDraft && (
         <AccountDraftStatus account={account} disabled={working} />
-      )}
-      {step < 2 && (
-        <p className={styles.hint}>
-          All fields are required unless marked optional.
-        </p>
-      )}
-      {restored && step === 0 && (
-        <p className={styles.draftNotice} role="status">
-          {photos.length
-            ? `Your draft and ${photos.length} photo${photos.length === 1 ? "" : "s"} are restored.`
-            : "Your draft is restored."}
-        </p>
       )}
       {draftNotice && (
         <p className={styles.draftNotice} role="status">
@@ -741,58 +719,46 @@ export default function SellForm() {
                                 />
                               </Field>
                             )}
-                          </div>
-                          <details
-                            className={styles.optionalDetails}
-                            open={consignment || undefined}
-                          >
-                            <summary>
-                              {graded
-                                ? "Certification & item price"
-                                : "Item asking price"}
-                              <span className={styles.optional}>Optional</span>
-                            </summary>
-                            <div className={styles.grid}>
-                              {graded && (
-                                <Field
-                                  id={key("cert")}
-                                  label="Certification number"
-                                  optional
-                                  error={errors[key("cert")]}
-                                >
-                                  <input
-                                    {...props(key("cert"))}
-                                    maxLength={80}
-                                    value={c.cert}
-                                    onChange={(e) =>
-                                      card(index, "cert", e.target.value)
-                                    }
-                                  />
-                                </Field>
-                              )}
+
+                            {graded && (
                               <Field
-                                id={key("asking")}
-                                label={
-                                  consignment
-                                    ? "Target sale price per item (USD)"
-                                    : "Asking price per item (USD)"
-                                }
-                                optional
-                                error={errors[key("asking")]}
+                                id={key("cert")}
+                                label="Certification number"
+                                error={errors[key("cert")]}
                               >
                                 <input
-                                  {...props(key("asking"))}
-                                  inputMode="decimal"
-                                  maxLength={20}
-                                  value={c.asking}
+                                  {...props(key("cert"))}
+                                  required
+                                  maxLength={80}
+                                  value={c.cert}
                                   onChange={(e) =>
-                                    card(index, "asking", e.target.value)
+                                    card(index, "cert", e.target.value)
                                   }
-                                  placeholder="e.g. 125.00"
                                 />
                               </Field>
-                            </div>
-                          </details>
+                            )}
+                            <Field
+                              id={key("asking")}
+                              label={
+                                consignment
+                                  ? "Target sale price per item (USD)"
+                                  : "Asking price per item (USD)"
+                              }
+                              optional
+                              error={errors[key("asking")]}
+                            >
+                              <input
+                                {...props(key("asking"))}
+                                inputMode="decimal"
+                                maxLength={20}
+                                value={c.asking}
+                                onChange={(e) =>
+                                  card(index, "asking", e.target.value)
+                                }
+                                placeholder="e.g. 125.00"
+                              />
+                            </Field>
+                          </div>
                         </>
                       )}
                     </div>
@@ -994,14 +960,10 @@ export default function SellForm() {
                   onChange={(e) => update("email", e.target.value)}
                 />
               </Field>
-              <Field
-                id="phone"
-                label="Phone number"
-                optional
-                error={errors.phone}
-              >
+              <Field id="phone" label="Phone number" error={errors.phone}>
                 <input
                   {...props("phone")}
+                  required
                   type="tel"
                   autoComplete="tel"
                   maxLength={40}
@@ -1009,6 +971,42 @@ export default function SellForm() {
                   onChange={(e) => update("phone", e.target.value)}
                 />
               </Field>
+              <fieldset
+                className={styles.typeGroup}
+                aria-describedby={
+                  errors.contactPreference
+                    ? "contactPreference-error"
+                    : undefined
+                }
+              >
+                <legend>Best way to contact you</legend>
+                <div className={styles.typeChoices}>
+                  {[
+                    ["call", "Phone call"],
+                    ["text", "Text"],
+                    ["email", "Email"],
+                  ].map(([value, label]) => (
+                    <label key={value} className={styles.typeChoice}>
+                      <input
+                        {...props("contactPreference")}
+                        id={`contactPreference-${value}`}
+                        className="sr-only"
+                        type="radio"
+                        required
+                        value={value}
+                        checked={draft.contactPreference === value}
+                        onChange={() => update("contactPreference", value)}
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+                {errors.contactPreference && (
+                  <p id="contactPreference-error" className={styles.fieldError}>
+                    {errors.contactPreference}
+                  </p>
+                )}
+              </fieldset>
               <Field
                 id="notes"
                 label="Anything else we should know?"
@@ -1087,6 +1085,14 @@ export default function SellForm() {
                   <strong>{draft.name}</strong>
                   <span>{draft.email}</span>
                   {draft.phone && <span>{draft.phone}</span>}
+                  <span>
+                    Preferred contact:{" "}
+                    {
+                      { call: "Phone call", text: "Text", email: "Email" }[
+                        draft.contactPreference
+                      ]
+                    }
+                  </span>
                 </p>
                 {draft.notes && <p className={styles.notes}>{draft.notes}</p>}
               </section>
@@ -1173,13 +1179,12 @@ export default function SellForm() {
         </fieldset>
       </form>
       <div className={styles.draftStatus}>
-        <p className={styles.hint}>
-          {account.active
-            ? "Your account draft keeps your items, contact details and uploaded photos together."
-            : draftAvailable && photosSaved
-              ? "Your details and uploaded photos are saved on this device. Return in the same browser to continue. Photos are kept for 30 days from upload."
-              : "This browser cannot save your full draft. Keep this page open until you send it."}
-        </p>
+        {!account.active && !draftAvailable && (
+          <p className={styles.hint} role="alert">
+            This browser cannot save your draft. Keep this page open until you
+            send it.
+          </p>
+        )}
         <button
           type="button"
           className="plain-button"
@@ -1213,7 +1218,6 @@ export default function SellForm() {
             } catch {}
             setSavingPhotos(false);
             setDraftNotice("");
-            setRestored(false);
             setDraft({ ...emptyDraft(), id: crypto.randomUUID() });
             setPhotos([]);
             setExpandedItem(0);

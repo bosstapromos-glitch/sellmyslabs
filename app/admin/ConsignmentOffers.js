@@ -464,7 +464,6 @@ export default function ConsignmentOffers({
                   : o.accepted_at
                     ? "View acceptance record"
                     : "View seller’s approval page"}{" "}
-                ↗
               </a>
               {o.emails.map((e) => (
                 <p className="hint" key={e.id}>

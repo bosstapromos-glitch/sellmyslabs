@@ -4,19 +4,25 @@ import styles from "./CustomerShell.module.css";
 
 export default function CustomerShell({ children, section = "sell" }) {
   const action =
-    section === "account"
-      ? ["/sell", "New request"]
-      : section === "auth"
-        ? ["/sell", "Back to selling"]
-        : ["/account", "Your account"];
+    section === "owner"
+      ? ["/", "View website"]
+      : section === "account"
+        ? ["/sell", "New request"]
+        : section === "auth"
+          ? ["/sell", "Back to selling"]
+          : ["/account", "Your account"];
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Brand />
           <nav aria-label="Main navigation">
-            <a href={action[0]}>
-              {action[1]} <span aria-hidden="true">→</span>
+            <a
+              href={action[0]}
+              target={section === "owner" ? "_blank" : undefined}
+              rel={section === "owner" ? "noopener noreferrer" : undefined}
+            >
+              {action[1]}
             </a>
           </nav>
         </div>

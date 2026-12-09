@@ -37,7 +37,7 @@ export default async function Page({ params, searchParams }) {
       <main id="main" className="wrap purchase-page">
         {fromAccount && !offer && (
           <a className="plain-button" href="/account">
-            ← Your requests
+            Your requests
           </a>
         )}
         {offer ? (

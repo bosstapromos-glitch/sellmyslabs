@@ -188,11 +188,8 @@
   font-weight: 400;
 }
 .root select {
-  appearance: none;
-  padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%23626871' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
+  appearance: auto;
+  background-image: none;
 }
 .root select:has(option[value=""]:checked) {
   color: var(--muted);
@@ -249,17 +246,14 @@
   display: none;
 }
 .root summary::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid var(--muted);
-  border-bottom: 1.5px solid var(--muted);
-  transform: rotate(-45deg);
-  margin: 0 12px 0 3px;
-  flex-shrink: 0;
+  content: "+";
+  color: var(--blue-ink);
+  font-size: 20px;
+  font-weight: 400;
+  margin-right: 10px;
 }
 .root details[open] > summary::before {
-  transform: rotate(45deg);
+  content: "−";
 }
 .optionalDetails .grid {
   margin-block: 8px 0;

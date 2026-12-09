@@ -12,11 +12,14 @@ const slab = {
   category: "Pokémon",
   grader: "TAG",
   grade: "9",
+  cert: "12345678",
 };
 const draft = {
   ...emptyDraft(),
   id: "5affbb6e-d6f6-4bcc-8946-31df2ab5d059",
   name: "Test Seller",
+  phone: "2085550123",
+  contactPreference: "text",
   email: "test@example.com",
   cards: [slab],
   consent: true,
@@ -121,5 +124,57 @@ test("CSV imports cannot silently assign a missing category", () => {
   assert.throws(
     () => importCards("name,grader,grade\nCharizard,TAG,9\n"),
     /Row 2: Choose a category/,
+  );
+});
+
+test("slabs require certification; phone and contact preference are required and survive drafts", () => {
+  for (const cert of ["", "   "]) {
+    const invalid = { ...draft, cards: [{ ...slab, cert }] };
+    assert.match(stepErrors(invalid, 1, 0)["item-0-cert"], /certification/);
+    assert.equal(submissionSchema.safeParse(invalid).success, false);
+  }
+  for (const phone of ["", "123", "not a phone", "1234567890123456"]) {
+    assert.ok(stepErrors({ ...draft, phone }, 1, 1).phone);
+    assert.equal(
+      submissionSchema.safeParse({ ...draft, phone }).success,
+      false,
+    );
+  }
+  for (const phone of ["(208) 555-0123", "+1 208 555 0123"]) {
+    assert.equal(submissionSchema.safeParse({ ...draft, phone }).success, true);
+  }
+  for (const contactPreference of ["call", "text", "email"]) {
+    const valid = { ...draft, contactPreference };
+    assert.equal(
+      submissionSchema.parse(valid).contactPreference,
+      contactPreference,
+    );
+    assert.equal(
+      restoreDraft(JSON.stringify(valid), () => draft.id).contactPreference,
+      contactPreference,
+    );
+  }
+  for (const contactPreference of ["", undefined, "social"]) {
+    assert.ok(
+      stepErrors({ ...draft, contactPreference }, 1, 1).contactPreference,
+    );
+    assert.equal(
+      submissionSchema.safeParse({ ...draft, contactPreference }).success,
+      false,
+    );
+  }
+  assert.equal(
+    restoreDraft(
+      JSON.stringify({ ...draft, contactPreference: "social" }),
+      () => draft.id,
+    ).contactPreference,
+    "",
+  );
+  assert.throws(
+    () =>
+      importCards(
+        "name,category,grader,grade,cert\nCharizard,Pokémon,TAG,9,\n",
+      ),
+    /certification/,
   );
 });

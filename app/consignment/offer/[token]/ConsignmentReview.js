@@ -48,7 +48,7 @@ export default function ConsignmentReview({ token, initialOffer }) {
   return (
     <>
       <a className="plain-button" href="/account">
-        ← Your account
+        Your account
       </a>
       <span className="eyebrow">CONSIGNMENT · {s.reference}</span>
       <h1>

@@ -56,7 +56,7 @@ export default function OfferReview({ token, initialOffer }) {
   return (
     <>
       <a className="plain-button" href="/account">
-        ← Your account
+        Your account
       </a>
       <span className="eyebrow">
         YOUR SELLMYSLABS OFFER · {snapshot.reference}

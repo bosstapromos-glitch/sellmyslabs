@@ -89,3 +89,5 @@ ALTER TABLE consignment_emails ADD CONSTRAINT consignment_emails_kind_check CHEC
 ALTER TABLE offer_emails ADD COLUMN IF NOT EXISTS responded_at timestamptz;
 ALTER TABLE offer_emails ADD COLUMN IF NOT EXISTS response_name text;
 ALTER TABLE offer_emails ADD COLUMN IF NOT EXISTS response jsonb CHECK (response IS NULL OR (accepted_at IS NULL AND response->>'action' IN ('decline','counter')));
+
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS contact_preference text CHECK(contact_preference IN ('call','text','email'));
