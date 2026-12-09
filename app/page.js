@@ -6,6 +6,12 @@ import { BUSINESS, FAQS } from "../lib/site";
 import styles from "./Home.module.css";
 
 export const metadata = { alternates: { canonical: "/" } };
+const featuredSlabs = [
+  { file: "charizard.webp", alt: "PSA graded first-edition German Charizard card", width: 760 },
+  { file: "wembanyama.webp", alt: "PSA graded Victor Wembanyama Prizm Black Manga basketball card", width: 757 },
+  { file: "yamal.webp", alt: "PSA graded Lamine Yamal Prizm World Cup soccer card", width: 760 },
+  { file: "lugia.webp", alt: "PSA graded Aquapolis Lugia holographic Pokémon card", width: 763 },
+];
 const graderLogos = [
   { name: "PSA", file: "psa.svg", width: 80, height: 30, className: "psaLogo" },
   { name: "CGC Cards", file: "cgc.svg", width: 136, height: 63, className: "cgcLogo" },
@@ -73,14 +79,17 @@ export default function Home() {
           </div>
           <figure className={styles.slab}>
             <div className={styles.slabImage}>
-              <Image
-                src="/images/tag-charizard.jpg"
-                alt="TAG graded Charizard ex card in a clear protective slab"
-                width={1912}
-                height={3400}
-                sizes="(max-width: 760px) 150px, 320px"
-                priority
-              />
+              {featuredSlabs.map((slab) => (
+                <Image
+                  key={slab.file}
+                  src={`/images/slabs/${slab.file}`}
+                  alt={slab.alt}
+                  width={slab.width}
+                  height={1280}
+                  sizes="(max-width: 760px) 120px, 160px"
+                  priority
+                />
+              ))}
             </div>
             <figcaption>
               <span>We buy slabs from</span>
