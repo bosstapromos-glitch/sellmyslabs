@@ -29,15 +29,14 @@ export default function Page() {
     <>
       <Header />
       <main id="main" className="wrap prose">
-        <span className="eyebrow">YOUR INFORMATION</span>
-        <h1>Privacy, in plain language.</h1>
+        <h1>Privacy policy</h1>
         <p>
           SellMySlabs is operated by {BUSINESS.name}. This notice explains how
           this website handles information you provide when requesting an offer.
         </p>
         <h2>What we collect</h2>
         <p>
-          We collect the name, email, optional phone number, card and product
+          We collect the name, email, phone number, preferred contact method, card and product
           details, asking prices, your choice of direct sale or consignment,
           notes and photos you submit. The website also uses limited request
           information to protect forms against abuse. If you accept an offer

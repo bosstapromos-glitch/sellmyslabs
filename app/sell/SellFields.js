@@ -6,9 +6,9 @@ import { photoPreview } from "../../lib/prepare-photo";
 export function Field({
   id,
   label,
-  optional,
-  hint,
-  error,
+  optional = false,
+  hint = "",
+  error = "",
   children,
   full = false,
 }) {
@@ -74,7 +74,7 @@ function Photo({ file, index, onRemove, disabled }) {
   );
 }
 
-export function PhotoList({ photos, onRemove, disabled }) {
+export function PhotoList({ photos, onRemove = undefined, disabled = false }) {
   const [page, setPage] = useState(0);
   const current = Math.min(
     page,

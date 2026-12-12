@@ -6,17 +6,19 @@ export default function AccountDraftStatus({ account, disabled }) {
       {account.error && (
         <div role="alert">
           <p>{account.error}</p>
-          {account.active && !account.user && (
+          {(account.active || account.blocked) && !account.user && (
             <p>
               <a
                 className="text-link"
                 href={`/sign-in?redirect_url=${encodeURIComponent(window.location.pathname + window.location.search)}`}
               >
-                Sign in again to save your changes
+                {account.blocked ? "Sign in to open draft" : "Sign in again to save your changes"}
               </a>
             </p>
           )}
-          {account.conflict || account.blocked ? (
+          {account.blocked && !account.user ? (
+            <a className="plain-button" href="/sell">Back to selling</a>
+          ) : account.conflict || account.blocked ? (
             <>
               <p>
                 Your changes are still on this screen. Opening the latest saved

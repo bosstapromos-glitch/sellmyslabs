@@ -55,11 +55,8 @@ export default function OfferReview({ token, initialOffer }) {
   }
   return (
     <>
-      <a className="plain-button" href="/account">
-        Your account
-      </a>
       <span className="eyebrow">
-        YOUR SELLMYSLABS OFFER · {snapshot.reference}
+        DIRECT PURCHASE · {snapshot.reference}
       </span>
       <h1>
         {offer.response
@@ -133,10 +130,7 @@ export default function OfferReview({ token, initialOffer }) {
           </p>
         </div>
       ) : (
-        <p>
-          Review the items and terms below, then accept, decline, or send a
-          counteroffer.
-        </p>
+        !responseMode && <a className="text-link response-link" href="#respond">Go to response options</a>
       )}
       {offer.acceptedAt && offer.isCurrent && <ShippingPanel token={token} />}
       {offer.response && <h2>Original offer</h2>}
@@ -176,6 +170,8 @@ export default function OfferReview({ token, initialOffer }) {
       )}
       {offer.canAccept && !responseMode && (
         <form
+          id="respond"
+          tabIndex={-1}
           className="purchase-acceptance"
           onSubmit={(e) => {
             e.preventDefault();
@@ -254,6 +250,7 @@ export default function OfferReview({ token, initialOffer }) {
           onSubmit={send}
           onCancel={() => {
             setResponseMode("");
+            requestAnimationFrame(() => document.getElementById("respond")?.focus());
             setError("");
           }}
         />

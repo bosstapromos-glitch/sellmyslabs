@@ -1,14 +1,14 @@
 .page {
   max-width: 1000px;
   padding: 36px 40px 56px;
-  min-height: 65vh;
+  overflow-wrap: anywhere;
 }
 .page h1,
 .auth h1 {
-  font-size: clamp(28px, 4vw, 34px);
+  font-size: var(--task-title);
   line-height: 1.15;
   letter-spacing: -0.025em;
-  margin: 8px 0 12px;
+  margin: 4px 0 8px;
   font-weight: 600;
 }
 .page h2 {
@@ -87,7 +87,9 @@
   overflow-wrap: anywhere;
 }
 .request h3 {
-  margin: 0 0 6px;
+  margin: 5px 0;
+  font-size: 19px;
+  letter-spacing: -.02em;
 }
 .request > :global(.text-link) {
   align-self: center;
@@ -225,7 +227,7 @@
   max-width: 440px;
   margin: 48px auto 64px;
   padding-inline: 20px;
-  min-height: 55vh;
+  overflow-wrap: anywhere;
 }
 .auth > p {
   color: var(--muted);
@@ -233,12 +235,12 @@
 }
 @media (max-width: 600px) {
   .page {
-    padding: 28px 22px 40px;
+    padding: 24px var(--gutter) 40px;
   }
   .request {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding-block: 24px;
+    gap: 4px;
+    padding-block: 16px;
   }
   .requestStatus {
     align-items: flex-start;
@@ -273,7 +275,7 @@
   margin-bottom: 12px;
 }
 .listHeading {
-  margin-top: 32px;
+  margin-block: 26px 14px;
 }
 .request:hover {
   background: var(--wash);
@@ -283,10 +285,7 @@
   outline-offset: 4px;
 }
 .requestStatus strong {
-  background: var(--sky);
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .notice > p:last-child {
   margin-bottom: 0;
@@ -295,17 +294,17 @@
   margin-bottom: 20px;
 }
 .auth {
-  color: #162d46;
+  color: var(--ink);
 }
 @media (max-width: 600px) {
   .heading {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
   .heading .tools {
     width: 100%;
     gap: 20px;
     border-bottom: 1px solid var(--line);
-    padding-bottom: 12px;
+    padding-bottom: 4px;
   }
   .tools :global(.plain-button):first-child {
     padding-left: 0;
@@ -338,4 +337,16 @@
   .page h1 {
     font-size: 30px;
   }
+}
+
+.heading p { margin-bottom: 0; }
+.page .requestStatus { font-variant-numeric: tabular-nums; }
+.requestStatus span { overflow-wrap: anywhere; }
+.requestStatus span:not(:global(.text-link)) { font-weight: 600; }
+.page .request:focus-visible { outline-offset: 2px; }
+.page .amount { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .request { grid-template-columns: minmax(0, 1fr); }
+  .heading .tools { gap: 18px; }
+  .requestStatus { gap: 2px 12px; }
 }

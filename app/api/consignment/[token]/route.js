@@ -6,7 +6,9 @@ import { deliverConsignmentEmail } from "../../../../lib/consignment-mail";
 export const maxDuration = 60;
 const handle = (request, context) =>
   createConsignmentAcceptanceHandler({
-    sql: db(),
+    get sql() {
+      return db();
+    },
     sameOrigin,
     limited,
     deliver: deliverConsignmentEmail,

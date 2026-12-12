@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useEffectEvent, useCallback, useRef } from "react";
 import { requestJSON } from "../../lib/request-json";
 import { hasOwnerEdits, hasSellerContextEdits } from "../../lib/owner-edits";
 import useUnsavedChanges from "../components/useUnsavedChanges";
@@ -134,15 +134,17 @@ export default function Workspace({ authenticated }) {
     requestSequence.current++;
     setLoading(false);
     setDetailOpen(false);
-    requestAnimationFrame(() =>
-      document.querySelector(".inbox-item.active, .admin-search")?.focus(),
-    );
+    requestAnimationFrame(() => {
+      const target = document.querySelector(".inbox-item.active") || document.querySelector(".admin-search");
+      if (target instanceof HTMLElement) target.focus();
+    });
   }
+  const openInitialRequest = useEffectEvent((id) => open(id));
   useEffect(() => {
     if (authenticated) {
       refresh();
       const id = new URLSearchParams(location.search).get("id");
-      if (id) open(id);
+      if (id) openInitialRequest(id);
     } else if (new URLSearchParams(location.search).has("error"))
       setError(
         "That sign-in link has expired or was already used. Request a new one.",
@@ -299,9 +301,9 @@ export default function Workspace({ authenticated }) {
     (Number(normalizedOffer) !== Number(selected.offer) || changedContext);
   if (!authenticated)
     return (
-      <div style={{ maxWidth: 500 }}>
+      <div>
         <p>
-          Enter your email and we’ll send you a secure, single-use sign-in link.
+          We’ll email you a one-time sign-in link.
         </p>
         {sent ? (
           <div className="success" role="status">
@@ -356,7 +358,7 @@ export default function Workspace({ authenticated }) {
           <input
             className="admin-search"
             type="search"
-            placeholder="Search by name, reference or status"
+            placeholder="Name, reference or status"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           />
@@ -431,8 +433,8 @@ export default function Workspace({ authenticated }) {
             >
               <strong>{s.seller_name}</strong>
               <small>
-                {new Date(s.created_at).toLocaleDateString()} · {s.card_count}{" "}
-                {s.card_count === 1 ? "item entry" : "item entries"}
+                {s.id.slice(0, 8).toUpperCase()} · {new Date(s.created_at).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})} · {s.card_count}{" "}
+                {s.card_count === 1 ? "entry" : "entries"}
               </small>
               <span className="badge">
                 {s.sale_method === "consignment" ? "Consignment · " : ""}
@@ -501,8 +503,7 @@ export default function Workspace({ authenticated }) {
             <div className="panel">
               <h2>Select a request</h2>
               <p>
-                Select a request to review its cards, photos and contact
-                details.
+                Choose a seller in the inbox to review their items and photos.
               </p>
             </div>
           ) : (
@@ -515,50 +516,24 @@ export default function Workspace({ authenticated }) {
                 <div className="request-heading">
                   <h2>{selected.seller_name}</h2>
                 </div>
-                <p>
-                  <a className="text-link" href={`mailto:${selected.email}`}>
-                    {selected.email}
-                  </a>
-                  {selected.phone && (
-                    <>
-                      <br />
-                      <a href={`tel:${selected.phone}`}>{selected.phone}</a>
-                    </>
+                <div className={styles.contacts}>
+                  <a href={`mailto:${selected.email}`}>{selected.email}</a>
+                  {selected.phone && <a href={`tel:${selected.phone}`}>{selected.phone}</a>}
+                  {selected.phone && selected.contact_preference === "text" && (
+                    <a href={`sms:${selected.phone}`}>Text seller (preferred)</a>
                   )}
-                </p>
-                {selected.contact_preference && (
+                </div>
+                {selected.contact_preference && !(selected.contact_preference === "text" && selected.phone) && (
                   <p className={styles.contactPreference}>
-                    Preferred contact:{" "}
-                    <strong>
-                      {
-                        { call: "Phone call", text: "Text", email: "Email" }[
-                          selected.contact_preference
-                        ]
-                      }
-                    </strong>
-                    {selected.contact_preference === "text" &&
-                      selected.phone && (
-                        <>
-                          {" "}
-                          ·{" "}
-                          <a
-                            className="text-link"
-                            href={`sms:${selected.phone}`}
-                          >
-                            Text seller
-                          </a>
-                        </>
-                      )}
+                    Prefers { { call: "a phone call", text: "a text", email: "email" }[selected.contact_preference] }
                   </p>
                 )}
-                <p className="hint">
-                  Received {new Date(selected.created_at).toLocaleString()}
-                </p>
+                <p className="hint">Received {new Date(selected.created_at).toLocaleString()}</p>
                 <p className="asking-total">
-                  <strong>Seller’s total asking price:</strong>{" "}
+                  <strong>Asking total:</strong>{" "}
                   {selected.asking_total != null
                     ? `$${Number(selected.asking_total).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                    : "Not specified · open to an offer"}
+                    : "Open to an offer"}
                 </p>
                 {selected.seller_notes && (
                   <p style={{ whiteSpace: "pre-wrap" }}>
@@ -616,10 +591,7 @@ export default function Workspace({ authenticated }) {
                   {unsaved && <span className="hint">Unsaved changes</span>}
                 </div>
                 {consignment && (
-                  <p className="hint">
-                    Manage private notes and progress here. Use Consignment
-                    approvals above to send arrangements and buyer offers.
-                  </p>
+                  <p className="hint">Update status and private notes here.</p>
                 )}
                 <fieldset
                   disabled={busy || consignmentDirty}

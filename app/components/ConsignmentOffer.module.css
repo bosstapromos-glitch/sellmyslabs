@@ -32,7 +32,8 @@
 .breakdown > div {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   margin: 10px 0;
 }
 .breakdown dt {
@@ -41,6 +42,7 @@
 .breakdown dd {
   margin: 0;
   white-space: nowrap;
+  font-weight: 600;
 }
 .rates {
   width: 100%;
@@ -111,9 +113,9 @@
     grid-template-columns: 1fr;
   }
   .breakdown > div {
-    gap: 12px;
+    gap: 4px 12px;
   }
-  .controls > .button {
+  .controls > :global(.button) {
     flex: 1 1 auto;
   }
 }

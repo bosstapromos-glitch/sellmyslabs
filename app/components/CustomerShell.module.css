@@ -1,8 +1,4 @@
 .shell {
-  --ink: #162d46;
-  --muted: #556477;
-  --wash: #f3f7fc;
-  --sky: #eaf3ff;
   color: var(--ink);
   min-height: 100svh;
   display: flex;
@@ -15,9 +11,9 @@
 }
 .headerInner {
   max-width: 1180px;
-  padding: 16px 40px;
+  padding: max(12px, env(safe-area-inset-top)) var(--gutter) 12px;
   margin-inline: auto;
-  min-height: 82px;
+  min-height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -46,7 +42,7 @@
   width: 100%;
 }
 .shell :global(.button) {
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   min-height: 52px;
   box-shadow: none;
   font-size: 15px;
@@ -81,7 +77,8 @@
   padding: 36px 40px 56px;
 }
 .shell :global(.purchase-page h1) {
-  font-size: clamp(30px, 4vw, 40px);
+  font-size: var(--task-title);
+  margin-bottom: 12px;
   line-height: 1.12;
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -106,7 +103,7 @@
 .shell :global(.purchase-page select) {
   min-height: 52px;
   font-size: 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 .shell :global(.purchase-confirmation) {
   background: var(--wash);
@@ -114,8 +111,7 @@
 }
 @media (max-width: 600px) {
   .headerInner {
-    padding: 12px max(22px, env(safe-area-inset-left)) 12px
-      max(22px, env(safe-area-inset-right));
+    padding: max(12px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 12px max(var(--gutter), env(safe-area-inset-left));
     min-height: 70px;
     gap: 12px;
   }
@@ -132,10 +128,10 @@
   }
   .shell :global(.form-page),
   .shell :global(.purchase-page) {
-    padding: 28px 22px 40px;
+    padding: 24px var(--gutter) 40px;
   }
   .shell :global(.task-footer) {
-    padding-inline: 22px;
+    padding-inline: var(--gutter);
   }
   .shell :global(.purchase-total) {
     padding: 20px;
@@ -158,3 +154,10 @@
     display: none;
   }
 }
+
+.shell :global(.purchase-page > .eyebrow) { margin-bottom: 10px; }
+.shell :global(.purchase-summary) { padding-top: 0; margin-top: 16px; border: 0; }
+.shell :global(.purchase-total) { gap: 8px; padding: 18px; border: 0; border-radius: var(--radius-control); }
+.shell :global(.purchase-page .purchase-acceptance) { scroll-margin-top: 20px; }
+
+.shell :global(.purchase-acceptance .button) { max-width: 100%; white-space: normal; }

@@ -47,9 +47,6 @@ export default function ConsignmentReview({ token, initialOffer }) {
   }
   return (
     <>
-      <a className="plain-button" href="/account">
-        Your account
-      </a>
       <span className="eyebrow">CONSIGNMENT · {s.reference}</span>
       <h1>
         {offer.response
@@ -120,15 +117,14 @@ export default function ConsignmentReview({ token, initialOffer }) {
           in your account or contact the shop.
         </div>
       ) : (
-        <p>
-          Review the items and details below, then accept, decline, or send a
-          response to the shop.
-        </p>
+        !responseMode && <a className="text-link response-link" href="#respond">Go to response options</a>
       )}
       {offer.response && <h2>Original {label}</h2>}
       <ConsignmentOfferDetails snapshot={s} />
       {offer.canAccept && !responseMode ? (
         <form
+          id="respond"
+          tabIndex={-1}
           className="purchase-acceptance"
           onSubmit={(e) => {
             e.preventDefault();
@@ -209,6 +205,7 @@ export default function ConsignmentReview({ token, initialOffer }) {
           onSubmit={send}
           onCancel={() => {
             setResponseMode("");
+            requestAnimationFrame(() => document.getElementById("respond")?.focus());
             setError("");
           }}
         />

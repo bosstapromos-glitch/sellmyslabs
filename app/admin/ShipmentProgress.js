@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ShippingProgress from "../components/ShippingProgress";
 import { requestJSON } from "../../lib/request-json";
 import styles from "../components/ShippingProgress.module.css";
@@ -23,7 +23,7 @@ export default function ShipmentProgress({
   const [error, setError] = useState("");
   const [at, setAt] = useState(localNow);
   const [saved, setSaved] = useState(false);
-  async function load() {
+  const load = useCallback(async () => {
     setBusy(true);
     setError("");
     try {
@@ -34,10 +34,10 @@ export default function ShipmentProgress({
     } finally {
       setBusy(false);
     }
-  }
+  }, [offerId]);
   useEffect(() => {
     load();
-  }, [offerId]);
+  }, [load]);
   const next = !shipment?.receivedAt
     ? "received"
     : !shipment.inspectedAt

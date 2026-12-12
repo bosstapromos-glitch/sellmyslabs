@@ -36,7 +36,7 @@ import {
   prepareSelection,
 } from "../../lib/photo-selection";
 
-const stages = ["Your items", "Contact", "Review"];
+const stages = ["Items", "Contact", "Review"];
 const titles = ["Your collection", "Contact details", "Review your request"];
 
 export default function SellForm() {
@@ -83,6 +83,9 @@ export default function SellForm() {
       );
     },
   });
+  const invalidItems = new Set(
+    Object.keys(errors).map((field) => field.match(/^item-(\d+)-/)?.[1]).filter(Boolean),
+  );
   const working =
     (account.saving && !account.active) ||
     busy ||
@@ -351,9 +354,8 @@ export default function SellForm() {
     return (
       <div className={styles.root}>
         <header className={styles.intro}>
-          <span className="eyebrow">REQUEST RECEIVED</span>
           <h1 ref={heading} tabIndex={-1}>
-            Your request is with our team.
+            Request received
           </h1>
         </header>
         {step !== 1 && <InspectionNotice consignment={consignment} compact />}
@@ -372,12 +374,8 @@ export default function SellForm() {
               ? "Please wait for confirmed consignment and delivery arrangements before sending any items."
               : "Please wait for an accepted offer and confirmed shipping details before sending any items."}
           </p>
-          <h2>Keep track of your request.</h2>
-          <p>
-            {consignment
-              ? "Sign in with the same email to follow your consignment request’s status. It’s optional—we’ll still email you."
-              : "Create an account or sign in with the same email to see your requests, offers and shipping progress. It’s optional—we’ll still email you."}
-          </p>
+
+          <p>Sign in with the same email to track your request.</p>
           <a className="button" href="/account">
             Track your request
           </a>
@@ -433,7 +431,7 @@ export default function SellForm() {
           open until you send your request.
         </p>
       )}
-      <form ref={form} onSubmit={submit} noValidate aria-busy={working}>
+      <form ref={form} onSubmit={submit} noValidate aria-busy={working} hidden={account.blocked && !account.loading}>
         <fieldset className="form-fields" disabled={working || !ready}>
           {step === 0 && (
             <>
@@ -450,7 +448,6 @@ export default function SellForm() {
                     />
                     <span>
                       <strong>Sell directly</strong>
-                      <small>Get a purchase offer.</small>
                     </span>
                   </label>
                   <label>
@@ -462,8 +459,7 @@ export default function SellForm() {
                       onChange={() => update("saleMethod", "consignment")}
                     />
                     <span>
-                      <strong>Consign with us</strong>
-                      <small>We sell for you.</small>
+                      <strong>Consign</strong>
                     </span>
                   </label>
                 </div>
@@ -473,17 +469,18 @@ export default function SellForm() {
                   className={styles.consignmentInfo}
                   aria-label="About consignment"
                 >
-                  <p>{CONSIGNMENT_APPROVAL}</p>
-                  <p>{CONSIGNMENT_PAYMENT}</p>
+                  <p>Set a target price before fees. You approve buyer offers.</p>
                   <details>
-                    <summary>View payout rates and fees</summary>
+                    <summary>Rates, fees and payment</summary>
+                    <p>{CONSIGNMENT_APPROVAL}</p>
                     <ConsignmentRates />
-                  </details>
+                    <p>{CONSIGNMENT_PAYMENT}</p>
                   <p className={styles.hint}>
                     Your target is the sale price before fees and our share. A
                     higher return or a sale isn’t guaranteed. We confirm
                     arrangements before you send items.
                   </p>
+                  </details>
                 </section>
               )}
               {draft.cards.map((c, index) => {
@@ -510,8 +507,11 @@ export default function SellForm() {
                         >
                           <span>
                             Item {index + 1}
-                            {c.name ? ` · ${c.name}` : ""}
+                            {expandedItem !== index && c.name ? ` · ${c.name}` : ""}
                           </span>
+                          {invalidItems.has(String(index)) && (
+                            <small className={styles.issue}>Check item</small>
+                          )}
                           <span aria-hidden="true">
                             {expandedItem === index ? "−" : "+"}
                           </span>
@@ -711,11 +711,14 @@ export default function SellForm() {
                               <Field
                                 id={key("cert")}
                                 label="Certification number"
+                                full
                                 error={errors[key("cert")]}
                               >
                                 <input
                                   {...props(key("cert"))}
                                   required
+                                  autoCapitalize="off"
+                                  spellCheck={false}
                                   maxLength={80}
                                   value={c.cert}
                                   onChange={(e) =>
@@ -732,6 +735,7 @@ export default function SellForm() {
                                   : "Asking price per item (USD)"
                               }
                               optional
+                              full
                               error={errors[key("asking")]}
                             >
                               <input
@@ -808,8 +812,7 @@ export default function SellForm() {
                   <span className={styles.required}>At least 1 required</span>
                 </div>
                 <p>
-                  Show the front and back, with labels in focus and no glare.
-                  For sealed products, include the packaging and seals.
+                  Show both sides in good light. Keep labels and seals in focus.
                 </p>
                 <div className={styles.uploadActions}>
                   <button
@@ -888,12 +891,12 @@ export default function SellForm() {
                 className={styles.section}
                 aria-labelledby="asking-heading"
               >
-                <h2 id="asking-heading">Have a price in mind?</h2>
+                <h2 className="sr-only" id="asking-heading">Collection price</h2>
                 <Field
                   id="askingTotal"
                   label="Total asking price (USD)"
                   optional
-                  hint="Your target for the whole collection. Leave blank if you’re open to an offer."
+                  hint="Leave blank if you’re open to an offer."
                   error={errors.askingTotal}
                 >
                   <input
@@ -1140,7 +1143,9 @@ export default function SellForm() {
           )}
           {Object.keys(errors).length > 0 && (
             <p className={styles.fieldError} role="alert">
-              Check the highlighted fields before continuing.
+              {invalidItems.size > 1
+                ? `Check the highlighted fields in ${invalidItems.size} items.`
+                : "Check the highlighted fields before continuing."}
             </p>
           )}
           <div className={styles.actions}>
@@ -1165,7 +1170,7 @@ export default function SellForm() {
           </div>
         </fieldset>
       </form>
-      <div className={styles.draftStatus}>
+      <div className={styles.draftStatus} hidden={account.blocked}>
         {!account.active && !draftAvailable && (
           <p className={styles.hint} role="alert">
             This browser cannot save your draft. Keep this page open until you

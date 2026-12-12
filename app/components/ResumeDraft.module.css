@@ -6,14 +6,15 @@
   margin: 24px 0 32px;
   padding: 24px;
   background: var(--sky);
-  border: 1px solid #d1e3fa;
-  border-radius: 12px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
 }
-.resume h2 {
-  font-size: 22px;
+.resume > div h2 {
+  color: var(--blue-ink);
+  font-size: 14px;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  margin: 0 0 16px;
+  margin: 0 0 6px;
 }
 .resume h3 {
   font-size: 17px;
@@ -37,8 +38,9 @@
 @media (max-width: 600px) {
   .resume {
     grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 20px;
+    padding: 16px;
+    margin-block: 16px 24px;
+    gap: 12px;
   }
   .actions {
     align-items: stretch;
@@ -48,4 +50,5 @@
 
 .savedAt {
   display: inline-block;
+  max-width: 100%;
 }

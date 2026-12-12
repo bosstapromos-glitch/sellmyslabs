@@ -74,6 +74,11 @@ export default function useAccountDraft({
     setRequested(!!id);
     (async () => {
       try {
+        // A guest can still submit when account services are not configured.
+        if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
+          if (id) setError("Account sign-in is unavailable. Try again later to open this draft.");
+          return;
+        }
         const session = await requestJSON("/api/account/drafts");
         setUser({ email: session.email });
         setSavedDrafts(session.drafts || []);
@@ -85,6 +90,7 @@ export default function useAccountDraft({
           );
       } catch (e) {
         if (e.status !== 401) setError(e.message);
+        else if (id) setError("Sign in with the email you used to save this draft.");
       } finally {
         setLoading(false);
       }

@@ -15,7 +15,7 @@ export default async function Page() {
   const authenticated = await signedIn();
   return (
     <CustomerShell section="owner">
-      <main className={`wrap admin-page ${styles.page}`} id="main">
+      <main className={`wrap admin-page ${styles.page} ${authenticated ? "" : styles.login}`} id="main">
         <h1>{authenticated ? "Submission inbox" : "Sign in"}</h1>
         <Workspace authenticated={authenticated} />
       </main>

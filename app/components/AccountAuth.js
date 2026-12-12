@@ -17,7 +17,7 @@ const appearance = {
       minHeight: "48px",
       fontSize: "16px",
       boxShadow: "none",
-      background: "#0071e3",
+      background: "#0956d8",
       "&::after": { boxShadow: "none" },
     },
     socialButtonsBlockButton: { minHeight: "48px", fontSize: "16px" },

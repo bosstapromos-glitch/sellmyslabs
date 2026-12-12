@@ -90,10 +90,10 @@ export default function RootLayout({ children }) {
             }}
             appearance={{
               variables: {
-                colorPrimary: "#0071e3",
+                colorPrimary: "#0956d8",
                 fontFamily:
                   '-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
-                borderRadius: "12px",
+                borderRadius: "9px",
               },
             }}
           >

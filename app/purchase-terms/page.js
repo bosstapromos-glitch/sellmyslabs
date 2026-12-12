@@ -29,8 +29,7 @@ export default function Page() {
     <>
       <Header />
       <main id="main" className="wrap prose">
-        <span className="eyebrow">SELL TO US</span>
-        <h1>Know what happens next.</h1>
+        <h1>Direct purchase terms</h1>
         <p>
           SellMySlabs is operated by {BUSINESS.name}. Review these terms before
           agreeing to sell your cards or products. Your offer link lists the

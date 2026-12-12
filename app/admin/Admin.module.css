@@ -6,7 +6,7 @@
 }
 .page h1 {
   margin: 0 0 28px;
-  font-size: clamp(28px, 4vw, 34px);
+  font-size: var(--task-title);
   line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -53,7 +53,7 @@
 }
 .page :global(input.admin-search:not([type="checkbox"])) {
   background: var(--wash);
-  border-color: transparent;
+  border-color: var(--control-line);
 }
 .page :global(.admin-grid) {
   grid-template-columns: 290px minmax(0, 1fr);
@@ -65,7 +65,7 @@
   padding-top: 12px;
 }
 .page :global(.inbox-item) {
-  padding: 18px 16px;
+  padding: 14px 16px;
   border-radius: 0;
   color: var(--ink);
   line-height: 1.5;
@@ -87,11 +87,10 @@
   border-left-color: var(--blue);
 }
 .page :global(.badge) {
-  border-radius: 6px;
-  padding: 4px 8px;
-  font-size: 11px;
+  padding: 0;
+  font-size: 13px;
   color: var(--blue-ink);
-  background: #edf4fd;
+  background: transparent;
 }
 .page :global(.request-details) {
   min-width: 0;
@@ -118,13 +117,14 @@
   font-size: 25px;
 }
 .page :global(.asking-total) {
-  padding: 16px 18px;
+  padding: 12px 16px;
+  font-variant-numeric: tabular-nums;
   border-radius: 10px;
   background: var(--sky);
 }
 .page :global(.review-row) {
   gap: 16px;
-  padding-block: 18px;
+  padding-block: 12px;
   font-size: 14px;
 }
 .page :global(.review-row > div) {
@@ -380,15 +380,37 @@
   margin-left: auto;
 }
 
-.contactPreference {
-  font-size: 14px;
+.page.login { max-width: 500px; }
+.login :global(.panel) { padding-block: 8px; border: 0; }
+.login :global(.button) { width: 100%; }
+.contacts { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.contacts a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--blue-ink); font-weight: 550; overflow-wrap: anywhere;
 }
-.contactPreference a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.contacts a:hover { text-decoration: underline; }
+.contactPreference, .contactPreference + :global(.hint) {
+  font-size: 14px; margin: 0 0 4px;
 }
-
+.page :global(.panel > .eyebrow) { margin-bottom: 4px; }
+.page :global(.panel > h2) { margin-bottom: 12px; }
+.page :global(.admin-grid > aside) { scroll-padding: 8px; }
+@media (min-width: 901px) {
+  .page :global(.admin-grid > aside) {
+    position: sticky; top: 8px; max-height: calc(100dvh - 16px); overflow-y: auto;
+  }
+  .page :global(.inbox-item:focus-visible) { outline-offset: -3px; }
+}
+@media (max-width: 900px) {
+  .page:has(:global(.detail-open)) > h1 {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .page:has(:global(.detail-open)) { padding-top: 0; }
+  .page :global(.request-details .asking-total) { margin-top: 12px; }
+  .page :global(.panel) { padding-block: 16px; }
+  .page :global(.owner-photo-review) { margin-top: 12px; padding-top: 16px; }
+  .page :global(.offer-editor :is(input,textarea,select)) { scroll-margin-bottom: 72px; }
+}
 .internal {
   border: 0;
   border-block: 1px solid var(--line);

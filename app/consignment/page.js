@@ -22,51 +22,26 @@ export default function Page() {
     <>
       <Header />
       <main id="main" className={`wrap ${styles.page}`}>
-        <span className="eyebrow">CONSIGN WITH US</span>
-        <h1>Give your items time to find their buyer.</h1>
-        <p className={styles.lead}>
-          Prefer to aim for a higher sale price instead of taking a direct
-          offer? We can sell your graded cards, raw cards and sealed products in
-          our store and on eBay.
-        </p>
-        <p>
-          A higher payout isn’t guaranteed. Your return depends on the sale
-          price, fees and payout tier, and payment follows the buyer’s payment.
-        </p>
-        <a className="button" href="/sell?method=consignment">
-          Request consignment
-        </a>
-        <section className={styles.section}>
-          <h2>Your price. Your approval.</h2>
-          <p>{CONSIGNMENT_APPROVAL}</p>
-          <p>
-            We review each request and send a consignment arrangement for you to
-            accept in your account. Buyer offers follow the same approval
-            process. We email a private link when an approval is ready. Confirm
-            delivery arrangements with us before sending items.
-          </p>
-        </section>
-        <section className={styles.section} aria-label="Consignment rates">
-          <ConsignmentRates />
-        </section>
-        <section className={styles.section}>
-          <h2>Payment after the sale</h2>
-          <p>{CONSIGNMENT_PAYMENT}</p>
-        </section>
-        <section className={styles.section}>
-          <h2>Ready to show us your items?</h2>
-          <p>
-            Use the same simple form to add your items, target prices and
-            photos. Signed-in customers can save a draft and continue on another
-            device.
-          </p>
-          <a className="button" href="/sell?method=consignment">
-            Request consignment
-          </a>{" "}
-          <a className="plain-button" href="/sell">
-            Get a direct offer
-          </a>
-        </section>
+        <div className={styles.intro}>
+          <h1>Card consignment</h1>
+          <p className={styles.lead}>Set a target price for each graded card, raw card or sealed product. We handle the sale in store and on eBay.</p>
+          <a className="button" href="/sell?method=consignment">Request consignment</a>
+          <a className="plain-button" href="/sell">Get a direct offer</a>
+        </div>
+        <div className={styles.columns}>
+          <section aria-labelledby="approval">
+            <h2 id="approval">What you approve</h2>
+            <p>We email you a private link to review the arrangement in your account. Confirm delivery with us before shipping.</p>
+            <p>{CONSIGNMENT_APPROVAL}</p>
+            <h2>When you’re paid</h2>
+            <p>{CONSIGNMENT_PAYMENT}</p>
+            <p>A sale or a higher payout isn’t guaranteed.</p>
+          </section>
+          <section aria-label="Consignment rates">
+            <ConsignmentRates />
+          </section>
+        </div>
+        <a className="button" href="/sell?method=consignment">Request consignment</a>
       </main>
       <Footer />
     </>

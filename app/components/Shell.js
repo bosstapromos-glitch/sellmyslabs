@@ -1,52 +1,8 @@
 import Brand from "./Brand";
 import { BUSINESS } from "../../lib/site";
 
-export function Header({ context }) {
-  return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Brand />
-        <nav aria-label="Main navigation">
-          {context ? (
-            <a
-              className="text-link header-context"
-              href={
-                context === "owner"
-                  ? "/"
-                  : context === "account"
-                    ? "/sell"
-                    : BUSINESS.phoneHref
-              }
-              target={context === "owner" ? "_blank" : undefined}
-              rel={context === "owner" ? "noopener noreferrer" : undefined}
-            >
-              {context === "owner"
-                ? "View website"
-                : context === "account"
-                  ? "New request"
-                  : "Need help?"}
-            </a>
-          ) : (
-            <>
-              <a className="nav-text" href="/#how-it-works">
-                How it works
-              </a>
-              <a className="nav-text" href="/#our-shop">
-                Our shop
-              </a>
-              <a className="nav-text" href="/card-shows">
-                Card shows
-              </a>
-              <a className="button small" href="/sell">
-                Request an offer
-              </a>
-            </>
-          )}
-        </nav>
-      </div>
-    </header>
-  );
-}
+export { default as Header } from "./LandingHeader";
+
 export function Footer({ compact = false }) {
   if (compact)
     return (
@@ -69,8 +25,6 @@ export function Footer({ compact = false }) {
         <div>
           <Brand />
           <p>
-            Cards & collectibles. Real people.
-            <br />
             Operated by {BUSINESS.name}.
           </p>
         </div>
@@ -83,6 +37,7 @@ export function Footer({ compact = false }) {
         </div>
         <div>
           <h2>Here to help</h2>
+          <a href="/sell">Get an offer</a>
           <a href="/#faq">Common questions</a>
           <a href="/card-shows">Card show directory</a>
           <a href={BUSINESS.google} target="_blank" rel="noreferrer">

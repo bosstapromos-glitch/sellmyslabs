@@ -6,7 +6,7 @@
   line-height: 1.5;
 }
 .root h1 {
-  font-size: clamp(28px, 4.5vw, 34px);
+  font-size: var(--task-title);
   line-height: 1.12;
   letter-spacing: -0.035em;
   margin-bottom: 16px;
@@ -78,8 +78,8 @@
   margin-top: 20px;
 }
 .item {
-  margin-top: 28px;
-  padding-bottom: 24px;
+  margin-top: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 .section {
@@ -110,7 +110,7 @@
 .typeGroup {
   border: 0;
   padding: 0;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   min-width: 0;
 }
 .typeGroup legend {
@@ -145,7 +145,7 @@
   font-weight: 600;
 }
 .typeChoice:has(input:focus-visible) {
-  outline: 3px solid #a9d0ff;
+  outline: 2px solid var(--blue-ink);
   outline-offset: 3px;
 }
 .typeChoice:has(input[aria-invalid]) {
@@ -182,7 +182,7 @@
 .root textarea {
   min-height: 52px;
   padding: 12px 14px;
-  border-color: #b4bfcd;
+  border-color: var(--control-line);
   border-radius: 10px;
   font-size: 16px;
   line-height: 1.5;
@@ -260,10 +260,11 @@
   margin-block: 8px 0;
 }
 .itemActions {
-  padding-top: 20px;
+  padding-top: 14px;
+  display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: flex-start;
 }
 .import {
-  margin-top: 4px;
+  margin-top: 0;
 }
 .import > .field {
   margin-top: 12px;
@@ -490,7 +491,7 @@
   flex-shrink: 0;
 }
 .itemToggle[aria-expanded="true"] {
-  margin-bottom: 16px;
+  margin-bottom: 6px;
 }
 .item:has(.itemToggle[aria-expanded="false"]) {
   padding-bottom: 12px;
@@ -500,7 +501,8 @@
 .saleMethod {
   border: 0;
   padding: 0;
-  margin: 20px 0 0;
+  margin: 6px 0 0;
+  min-width: 0;
 }
 .saleMethod legend {
   font-size: 14px;
@@ -515,9 +517,10 @@
 .saleChoices label {
   display: flex;
   gap: 12px;
-  align-items: flex-start;
-  padding: 16px;
-  border: 1px solid var(--line);
+  align-items: center;
+  min-height: 50px;
+  padding: 12px;
+  border: 1px solid var(--control-line);
   border-radius: 12px;
   cursor: pointer;
 }
@@ -526,11 +529,11 @@
   background: var(--sky);
 }
 .saleChoices label:has(input:focus-visible) {
-  outline: 3px solid #a9d0ff;
+  outline: 2px solid var(--blue-ink);
   outline-offset: 3px;
 }
 .saleChoices input {
-  margin: 3px 0 0;
+  margin: 0;
   flex-shrink: 0;
   width: 18px;
   height: 18px;
@@ -540,19 +543,14 @@
   display: block;
   font-size: 16px;
 }
-.saleChoices small {
-  display: block;
-  color: var(--muted);
-  line-height: 1.5;
-  margin-top: 4px;
-}
 .consignmentInfo {
-  padding-block: 8px 16px;
+  padding-block: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .consignmentInfo p {
   font-size: 14px;
   color: var(--muted);
+  margin-bottom: 0;
 }
 .consignmentInfo summary {
   cursor: pointer;
@@ -596,9 +594,7 @@
   .progress li {
     gap: 6px;
   }
-  .saleMethod {
-    margin-top: 20px;
-  }
+
   .saleChoices label {
     padding: 14px 12px;
     gap: 8px;
@@ -606,9 +602,7 @@
   .saleChoices strong {
     font-size: 14px;
   }
-  .saleChoices small {
-    font-size: 13px;
-  }
+
   .section {
     margin-top: 24px;
     padding-top: 24px;
@@ -640,3 +634,23 @@
     font-size: 14px;
   }
 }
+
+.issue { margin-left: auto; color: var(--error); font-size: 13px; }
+.root .field [aria-invalid="true"] { border-color: var(--error); }
+.root .field :is(input,select,textarea):focus { border-color: var(--blue-ink); }
+.progress li[aria-current] span { background: var(--blue-ink); color: white; }
+.progress li span { display: grid; place-items: center; background: var(--wash); width: 22px; height: 22px; border-radius: 50%; font-size: 12px; }
+.import[open] { flex-basis: 100%; min-width: 0; }
+
+.root .success > a { display: inline-flex; align-items: center; margin-right: 16px; }
+@media (max-width: 360px) {
+  .saleChoices { gap: 8px; }
+  .saleChoices label { padding: 10px 8px; gap: 6px; }
+  .progress { gap: 6px; }
+  .progress li { font-size: 12px; gap: 4px; }
+  .typeChoice { padding-inline: 4px; }
+  .actions { flex-wrap: wrap; }
+  .actions :global(.button) { white-space: normal; }
+}
+
+.draftStatus[hidden] { display: none; }

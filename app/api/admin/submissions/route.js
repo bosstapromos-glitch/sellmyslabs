@@ -4,11 +4,11 @@ import {
 } from "../../../../lib/purchase-response";
 import { PURCHASE_HISTORY_SQL } from "../../../../lib/purchase-records";
 import { canSetConsignmentStatus } from "../../../../lib/sale-method";
-import { STATUSES } from "../../../../lib/validation";
+import { STATUSES, updateSchema } from "../../../../lib/validation";
 import { randomUUID } from "node:crypto";
 import { purchaseSnapshot } from "../../../../lib/purchase-terms";
 import { purchasePath } from "../../../../lib/purchase-token";
-import { owner } from "../../../../lib/security";
+import { owner, signedIn, sameOrigin } from "../../../../lib/security";
 import { siteUrl } from "../../../../lib/origin";
 import { offerMessage } from "../../../../lib/offer-message";
 import { SAVE_OFFER_SQL } from "../../../../lib/offer-records";
@@ -17,8 +17,6 @@ import {
   offerEmailSummary,
 } from "../../../../lib/offer-delivery";
 import { db } from "../../../../lib/db";
-import { signedIn, sameOrigin } from "../../../../lib/security";
-import { updateSchema } from "../../../../lib/validation";
 import {
   prepareOfferPhotos,
   offerPhotoSummary,

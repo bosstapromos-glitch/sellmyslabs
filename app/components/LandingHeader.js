@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Brand from "./Brand";
 import styles from "../Home.module.css";
 
@@ -11,22 +13,39 @@ const links = [
 ];
 
 export default function LandingHeader() {
+  const path = usePathname();
+  const menu = useRef(null);
+  useEffect(() => {
+    function dismiss(event) {
+      if (menu.current?.open && !menu.current.contains(event.target))
+        menu.current.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
+  const navigation = links.map(([href, label]) => (
+    <a key={href} href={href} aria-current={path === href ? "page" : undefined}>
+      {label}
+    </a>
+  ));
   return (
     <header className={styles.header}>
       <div className={`${styles.container} ${styles.headerInner}`}>
         <Brand />
         <nav className={styles.desktopNav} aria-label="Main navigation">
-          {links.map(([href, label]) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
-          ))}
+          {navigation}
         </nav>
         <div className={styles.headerActions}>
+          {path !== "/" && <a className={styles.sellLink} href="/sell">Get an offer</a>}
           <a className={styles.signIn} href="/sign-in">
             Sign in
           </a>
           <details
+            ref={menu}
             className={styles.menu}
             onKeyDown={(event) => {
               if (event.key === "Escape") {
@@ -41,16 +60,12 @@ export default function LandingHeader() {
             <nav
               aria-label="Mobile navigation"
               onClick={(event) => {
-                if (event.target.closest("a"))
+                if (event.target instanceof Element && event.target.closest("a"))
                   event.currentTarget.closest("details").open = false;
               }}
             >
-              {links.map(([href, label]) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
-              ))}
-              <a href="/sell">Start your request</a>
+              {navigation}
+              <a href="/sell">Get an offer</a>
             </nav>
           </details>
         </div>

@@ -17,12 +17,11 @@ export default function GoogleReviews() {
   const [edges, setEdges] = useState({ first: true, last: false });
   useEffect(() => {
     const element = track.current;
-    const update = () =>
-      setEdges({
-        first: element.scrollLeft < 4,
-        last:
-          element.scrollLeft + element.clientWidth >= element.scrollWidth - 4,
-      });
+    const update = () => {
+      const first = element.scrollLeft < 4;
+      const last = element.scrollLeft + element.clientWidth >= element.scrollWidth - 4;
+      setEdges((old) => old.first === first && old.last === last ? old : { first, last });
+    };
     element.addEventListener("scroll", update, { passive: true });
     const observer = new ResizeObserver(update);
     observer.observe(element);
@@ -35,8 +34,9 @@ export default function GoogleReviews() {
   function move(direction) {
     const element = track.current;
     const item = element.firstElementChild;
-    const pitch = item.getBoundingClientRect().width + 20;
-    const count = Math.max(1, Math.floor((element.clientWidth + 20) / pitch));
+    const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
+    const pitch = item.getBoundingClientRect().width + gap;
+    const count = Math.max(1, Math.floor((element.clientWidth + gap) / pitch));
     element.scrollBy({
       left: direction * pitch * count,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -53,8 +53,7 @@ export default function GoogleReviews() {
       <div className={styles.inner}>
         <div className={styles.heading}>
           <div>
-            <p className={styles.label}>Google reviews</p>
-            <h2 id="reviews-heading">From our customers.</h2>
+            <h2 id="reviews-heading">Google reviews</h2>
           </div>
           <a href={BUSINESS.google} target="_blank" rel="noreferrer">
             Read on Google
@@ -72,6 +71,7 @@ export default function GoogleReviews() {
             <article className={styles.review} key={review.id}>
               <div
                 className={styles.stars}
+                role="img"
                 aria-label={`${review.rating} out of 5 stars`}
               >
                 <span aria-hidden="true">
@@ -97,9 +97,9 @@ export default function GoogleReviews() {
         </div>
         <div className={styles.controls}>
           <p>
-            {snapshot.reviews.length} reviews · Updated{" "}
+            {snapshot.reviews.length} excerpts · Updated{" "}
             {date(snapshot.fetchedAt)}
-            <span>Excerpts from our shop’s Google reviews.</span>
+
           </p>
           <div>
             <button

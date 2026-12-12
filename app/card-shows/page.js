@@ -39,15 +39,7 @@ export default async function CardShows({ searchParams }) {
       <Header />
       <main id="main" className={`wrap ${styles.page}`}>
         <div className={styles.intro}>
-          <a href="/" className={styles.back}>
-            SellMySlabs
-          </a>
-          <p className={styles.eyebrow}>THE COLLECTOR COMMUNITY</p>
-          <h1>Find your next card show.</h1>
-          <p className={styles.lead}>
-            Browse shows by location, date or name. Find a place to meet
-            collectors and see cards in person.
-          </p>
+          <h1>Card show directory</h1>
         </div>
         {data.unavailable ? (
           <section className={styles.empty} aria-labelledby="unavailable-title">
@@ -76,7 +68,7 @@ export default async function CardShows({ searchParams }) {
                   name="q"
                   defaultValue={result.q}
                   maxLength={100}
-                  placeholder="Show name, city or venue"
+                  placeholder="Name, city or venue"
                 />
               </label>
               <label>
@@ -93,8 +85,8 @@ export default async function CardShows({ searchParams }) {
               <label>
                 Dates
                 <select name="when" defaultValue={result.when}>
-                  <option value="upcoming">Upcoming shows</option>
-                  <option value="past">Past shows</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="past">Past</option>
                 </select>
               </label>
               <button className="button" type="submit">

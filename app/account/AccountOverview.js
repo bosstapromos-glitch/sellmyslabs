@@ -51,12 +51,12 @@ export default function AccountOverview({
                       {saleMethodLabel(request.saleMethod)} ·{" "}
                       {request.reference}
                     </span>
-                    <h2>
+                    <h3>
                       {request.cards[0]?.name || "Your collection"}
                       {request.cards.length > 1
                         ? ` + ${request.cards.length - 1} more`
                         : ""}
-                    </h2>
+                    </h3>
                     <p className={styles.muted}>
                       {request.itemCount}{" "}
                       {request.itemCount === 1 ? "item" : "items"} · Submitted{" "}
@@ -74,7 +74,7 @@ export default function AccountOverview({
                         offer
                       </span>
                     )}
-                    <span className="text-link">View request</span>
+                    <span className="text-link">{request.offer?.url && !request.closed && !request.offer.acceptedAt && !request.offer.response ? "View offer" : "View request"}</span>
                   </div>
                 </Link>
               </li>
@@ -109,16 +109,15 @@ export default function AccountOverview({
         </section>
       ) : (
         <section className={styles.empty}>
-          <h2>No requests here yet.</h2>
+          <h2>No requests yet</h2>
           <p>
-            Start with your items and photos. Your offers and updates will
-            appear here.
+            Add your items and photos to request an offer.
           </p>
           <p className={styles.muted}>
             Already submitted? Use the same email as your request.
           </p>
           <a className="button" href="/sell">
-            Request an offer
+            Get an offer
           </a>
         </section>
       )}

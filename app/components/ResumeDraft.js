@@ -8,7 +8,7 @@ export default function ResumeDraft({ draft, otherCount = 0 }) {
         <h2 id="resume-draft-heading">Saved draft</h2>
         <h3>{draft.title}</h3>
         <p>
-          {draft.photoCount} photo{draft.photoCount === 1 ? "" : "s"} ·{" "}
+          {draft.photoCount} photo{draft.photoCount === 1 ? "" : "s"}{" "}
           <time dateTime={draft.updatedAt} className={styles.savedAt}>
             Saved {journeyTime(draft.updatedAt)} MT
           </time>

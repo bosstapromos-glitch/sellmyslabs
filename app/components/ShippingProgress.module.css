@@ -55,9 +55,9 @@
   color: var(--ink, #152438) !important;
 }
 .complete .dot {
-  background: #edf4fc;
+  background: var(--sky);
   border-color: #b5cee9;
-  color: #245f9e;
+  color: var(--blue-ink);
 }
 .timeline li > div {
   min-width: 0;
@@ -115,7 +115,7 @@
   min-height: 48px;
   font-size: 16px;
   padding: 12px;
-  border: 1px solid #aebbc9;
+  border: 1px solid var(--control-line);
   border-radius: 8px;
   background: white;
   color: var(--ink, #152438);
@@ -126,7 +126,7 @@
 }
 .form input:focus-visible,
 .form select:focus-visible {
-  outline: 3px solid #a2c7ef;
+  outline: 2px solid var(--blue-ink);
   outline-offset: 2px;
 }
 .fields {
@@ -139,11 +139,11 @@
   align-items: center;
   min-height: 44px;
   cursor: pointer;
-  color: var(--blue, #245f9e);
+  color: var(--blue-ink);
   font-size: 15px;
 }
 .editTracking summary:focus-visible {
-  outline: 3px solid #a2c7ef;
+  outline: 2px solid var(--blue-ink);
   outline-offset: 2px;
 }
 .refreshConfirm {

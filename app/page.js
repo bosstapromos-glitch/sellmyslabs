@@ -69,12 +69,10 @@ export default function Home() {
         >
           <div className={styles.heroCopy}>
             <h1 id="home-heading">
-              Sell your
-              <br />
-              collection.
+              Sell your <span>collection.</span>
             </h1>
             <p className={styles.intro}>
-              Graded cards, raw cards and sealed products.
+              We buy and consign graded cards, raw cards and sealed products.
             </p>
           </div>
           <figure className={styles.slab}>
@@ -86,13 +84,14 @@ export default function Home() {
                   alt={slab.alt}
                   width={slab.width}
                   height={1280}
-                  sizes="(max-width: 760px) 120px, 160px"
-                  priority
+                  sizes="(max-width: 440px) 29vw, (max-width: 760px) 130px, (max-width: 1180px) 16vw, 194px"
+                  fetchPriority={slab.file === "yamal.webp" ? "high" : "auto"}
+                  loading="eager"
                 />
               ))}
             </div>
             <figcaption>
-              <span>We buy slabs from</span>
+              <span>Accepted graders</span>
               <div className={styles.graderLogos}>
                 {graderLogos.map((grader) => (
                   <Image
@@ -102,7 +101,7 @@ export default function Home() {
                     width={grader.width}
                     height={grader.height}
                     className={styles[grader.className]}
-                    unoptimized
+                    unoptimized={grader.file.endsWith(".svg")}
                   />
                 ))}
               </div>
@@ -121,79 +120,35 @@ export default function Home() {
             aria-label="Slab inspection time"
           >
             <p>
-              Due to high demand, slab inspection takes{" "}
+              Slab inspection takes{" "}
               <strong>1–2 weeks after delivery.</strong>{" "}
-              <a href="/purchase-terms">Details</a>
+              <a href="/purchase-terms">See terms</a>
             </p>
           </aside>
         </section>
 
-        <section
-          className={`${styles.container} ${styles.section}`}
-          aria-labelledby="ways-heading"
-        >
-          <div className={styles.sectionIntro}>
-            <h2 id="ways-heading">Two ways to sell.</h2>
-          </div>
-          <div className={styles.paths}>
-            <article>
-              <h3>Sell directly</h3>
-              <p>
-                One offer for your collection. Accept it, decline it or name
-                your price.
-              </p>
-              <a className={styles.quietLink} href="/sell">
-                Get an offer
-              </a>
-            </article>
-            <article>
-              <h3>Consign with us</h3>
-              <p>
-                We sell in-store and on eBay. You approve the arrangement and
-                buyer offers.
-              </p>
-              <a className={styles.quietLink} href="/consignment">
-                See consignment rates
-              </a>
-            </article>
-          </div>
-        </section>
-
-        <section
-          className={styles.process}
-          id="how-it-works"
-          aria-labelledby="steps-heading"
-        >
+        <section className={styles.process} id="how-it-works" aria-labelledby="steps-heading">
           <div className={styles.container}>
-            <div className={styles.sectionIntro}>
-              <h2 id="steps-heading">How it works.</h2>
+            <h2 id="steps-heading">How it works</h2>
+            <div className={styles.processGrid}>
+              <ol className={styles.steps}>
+                <li><h3>Show us your cards</h3><p>Add clear photos, item details and any prices you have in mind.</p></li>
+                <li><h3>Review the offer</h3><p>Accept, decline or counter in your account.</p></li>
+                <li><h3>Arrange delivery</h3><p>Confirm the details with us before shipping, then add tracking.</p></li>
+              </ol>
+              <div className={styles.paths}>
+                <article>
+                  <h3>Sell directly</h3>
+                  <p>Get one offer for the collection. We initiate payment the day your items pass inspection.</p>
+                  <a className={styles.quietLink} href="/sell">Get an offer</a>
+                </article>
+                <article>
+                  <h3>Consign with us</h3>
+                  <p>Set your target prices. We sell in store and on eBay, and you approve buyer offers.</p>
+                  <a className={styles.quietLink} href="/consignment">See rates and fees</a>
+                </article>
+              </div>
             </div>
-            <ol className={styles.steps}>
-              {[
-                [
-                  "Add your items",
-                  "Send clear photos and the card or product details.",
-                ],
-                [
-                  "Review your offer",
-                  "Accept, decline or counter in your account.",
-                ],
-                [
-                  "Accept, then ship",
-                  "Confirm the details with us, then add your tracking.",
-                ],
-              ].map(([title, copy], index) => (
-                <li key={title}>
-                  <span className={styles.stepNumber} aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
@@ -203,14 +158,14 @@ export default function Home() {
           aria-labelledby="shop-heading"
         >
           <div>
-            <h2 id="shop-heading">Visit our shop.</h2>
-            <p>SellMySlabs is run by {BUSINESS.name} in Twin Falls, Idaho.</p>
+            <h2 id="shop-heading">Visit our Twin Falls shop</h2>
+            <p>{BUSINESS.name}</p>
             <a className={styles.quietLink} href={`mailto:${BUSINESS.email}`}>
               Email our team
             </a>
           </div>
           <address className={styles.shopDetails}>
-            <strong>{BUSINESS.name}</strong>
+
             <p>
               1339 Filer Ave E, Unit B<br />
               Twin Falls, ID 83301
@@ -257,7 +212,7 @@ export default function Home() {
           aria-labelledby="shows-heading"
         >
           <div>
-            <h2 id="shows-heading">Find a card show near you.</h2>
+            <h2 id="shows-heading">Card shows near you</h2>
           </div>
           <a className={styles.quietLink} href="/card-shows">
             Browse card shows
