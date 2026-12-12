@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "base",
+    "path": "/",
+    "version": "13.8.0",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 96,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": {
+        "value": 1522.9651,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 7.5,
+        "unit": "millisecond"
+      },
+      "total-byte-weight": {
+        "value": 416157,
+        "unit": "byte"
+      }
+    }
+  },
+  {
+    "tag": "home-final",
+    "path": "/",
+    "version": "13.8.0",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": {
+        "value": 1655.4041000000002,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 8,
+        "unit": "millisecond"
+      },
+      "total-byte-weight": {
+        "value": 415462,
+        "unit": "byte"
+      }
+    }
+  },
+  {
+    "tag": "sell-final",
+    "path": "/sell",
+    "version": "13.8.0",
+    "mode": "mobile",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": {
+        "value": 908.394,
+        "unit": "millisecond"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.01434009626235759,
+        "unit": "unitless"
+      },
+      "total-blocking-time": {
+        "value": 14,
+        "unit": "millisecond"
+      },
+      "total-byte-weight": {
+        "value": 290727,
+        "unit": "byte"
+      }
+    }
+  }
+]
