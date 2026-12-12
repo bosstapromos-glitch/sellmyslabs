@@ -17,7 +17,7 @@ const nextConfig = {
         source: "/api/:path*",
         headers: [{ key: "Cache-Control", value: "no-store" }],
       },
-      ...["/offer/:path*", "/api/offers/:path*"].map((source) => ({
+      ...["/offer/:path*", "/api/offers/:path*", "/consignment/offer/:path*", "/api/consignment/:path*"].map((source) => ({
         source,
         headers: [
           { key: "Cache-Control", value: "private, no-store" },
