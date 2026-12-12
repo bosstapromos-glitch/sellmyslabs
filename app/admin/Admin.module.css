@@ -467,3 +467,5 @@
 @media (max-width: 360px) {
   .page :global(.inbox-item .badge) { max-width: 112px; }
 }
+
+.showReminder { margin: 20px 0; font-size: 15px; color: var(--muted); }

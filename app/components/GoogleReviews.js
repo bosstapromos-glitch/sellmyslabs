@@ -100,7 +100,6 @@ export default function GoogleReviews() {
               <div className={styles.author}>
                 <div>
                   <strong>{review.author}</strong>
-                  <time dateTime={review.date}>{date(review.date)}</time>
                 </div>
               </div>
             </article>

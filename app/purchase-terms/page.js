@@ -3,12 +3,12 @@ import PurchaseTerms from "../components/PurchaseTerms";
 import { PURCHASE_TERMS } from "../../lib/purchase-terms";
 import { BUSINESS } from "../../lib/site";
 export const metadata = {
-  title: "Sell to Us · Purchase Terms",
+  title: "Direct Purchase Terms",
   description:
     "Our purchase terms for graded cards, raw cards and sealed products, including shipping, inspection, payment and returns.",
   alternates: { canonical: "/purchase-terms" },
   openGraph: {
-    title: "Sell to Us · Purchase Terms | SellMySlabs",
+    title: "Direct Purchase Terms | SellMySlabs",
     description:
       "Shipping, inspection, payment and return terms for selling your collection to SellMySlabs.",
     url: "/purchase-terms",

@@ -2,18 +2,13 @@ import { Header, Footer } from "../components/Shell";
 import ConsignmentRates from "../components/ConsignmentRates";
 import { CONSIGNMENT_PAYMENT } from "../../lib/consignment";
 import styles from "../components/Consignment.module.css";
-export const metadata = {
-  title: "Card & Sealed Product Consignment",
-  description:
-    "Consign graded cards, raw cards and sealed products with Lifestyle Cards & Collectibles in Twin Falls. In-store and eBay sales, with seller-approved offers.",
-  alternates: { canonical: "/consignment" },
-  openGraph: {
-    title: "Consignment | SellMySlabs",
-    description:
-      "Explore consignment rates and submit your items for review. Sold in-store and on eBay.",
-    url: "/consignment",
-  },
-};
+import { publicMetadata } from "../../lib/search";
+
+export const metadata = publicMetadata(
+  "/consignment",
+  "Pokémon & Sports Card Consignment",
+  "Consign graded cards, raw cards and sealed products with Lifestyle Cards & Collectibles in Twin Falls. Compare fees and review offers for in-store and eBay sales.",
+);
 export default function Page() {
   return (
     <>

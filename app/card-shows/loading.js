@@ -6,8 +6,7 @@ export default function LoadingShows() {
       <Header />
       <main id="main" className={`wrap ${styles.page}`}>
         <div className={styles.intro}>
-          <h1>Card show directory</h1>
-          <p role="status">Loading shows…</p>
+          <p className={styles.loadingTitle} role="status">Loading card shows…</p>
         </div>
       </main>
       <Footer />

@@ -65,6 +65,11 @@ export default function Page() {
           descriptions and photos with prospective buyers in-store or on eBay.
           Sending a request is not a subscription to marketing messages.
         </p>
+        <p>
+          To see which pages help sellers, we count completed requests by a
+          broad source such as a selling guide or search engine. This count
+          excludes the referring URL, search terms, photos and contact details.
+        </p>
         <h2>Where it goes</h2>
         <p>
           Submissions are stored in a private workspace for the shop. Our

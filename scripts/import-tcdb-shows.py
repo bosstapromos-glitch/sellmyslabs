@@ -1,8 +1,8 @@
 """Import a reviewed TCDB public HTML snapshot without adding runtime dependencies.
 
 Usage: python3 scripts/import-tcdb-shows.py input.html YYYY-MM-DD [reviewed-links.json]
-Fails closed if any event cannot be parsed. It replaces the TCDB snapshot only;
-Lifestyle's shared feed and historical records are still read by the application.
+Fails closed if any event cannot be parsed. Retains completed events from earlier
+imports and replaces future dates so removed listings are not carried forward.
 """
 
 import json
@@ -126,6 +126,13 @@ if __name__ == "__main__":
             if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or parsed.hostname == "tcdb.com" or parsed.hostname.endswith(".tcdb.com"):
                 raise ValueError("Invalid direct event website: " + row["id"])
             row["website"] = website
+    # Archive only completed dates. An older listing must never reappear
+    # after cancellation or override an updated event with the same ID.
+    if snapshot["coverageThrough"] < snapshot["fetchedAt"]:
+        raise ValueError("Stale show data")
+    before = min(snapshot["coverageFrom"], snapshot["fetchedAt"])
+    past = [row for row in previous.values() if row["date"] < before]
+    snapshot["shows"] = past + snapshot["shows"]
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({key: value for key, value in snapshot.items() if key != "shows"} | {"count": len(snapshot["shows"])}))

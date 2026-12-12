@@ -1,147 +1,127 @@
 {
-  "fetchedAt": "2026-10-24T18:02:02.088Z",
+  "fetchedAt": "2026-12-12T02:38:09.000Z",
   "source": "https://maps.firecrawl.dev/place/0x54aca3b39a88bbb1%3A0x4c024d94d95803c7",
   "sort": "newest",
   "reviews": [
     {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tJM1dHaDZhRzkwYWtGWWVrOVpRa2R1T1hVeVVXYxAB",
+      "author": "Jonathon Carpenter",
+      "rating": 5,
+      "text": "Super friendly staff! Great card shop!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21KcGFDMUlibVZNVVZGblJqUlBNR3MxVURCa1dYYxAB",
+      "author": "Haden Ferguson",
+      "rating": 5,
+      "text": "Amazing selection and super friendly staff. Absolutely come here! Th3y have everything!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2swMVpFRXdRMUZFY0VkQ1NqaFNVMDlVTW1WS1ZHYxAB",
+      "author": "Andrew Thomas",
+      "rating": 5,
+      "text": "Great selection and incredibly patient and helpful"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT201QmVqSnhjMkZ4VkhSUlFsVkVOUzFMTTFWaFRVRRAB",
+      "author": "Alina Marin",
+      "rating": 5,
+      "text": "Amazing customer service. John & Leo are so sweet and caring. Recommend 100%"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25aWFpGOHpXRUoxV0dvNFRsaE9aWEl6V2s5amFXYxAB",
+      "author": "Sylvie Taylor",
+      "rating": 5,
+      "text": "These guys are awesome!! The best card shop in town."
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25OR2NrUmZSbEYzTWtkb1YyZEpjMFIxWm5SRGJsRRAB",
+      "author": "Wesley L",
+      "rating": 5,
+      "text": "This is an awesome card shop!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pWTU5EZDZVbGRtWW1Gd00wRlNkRmhUVDJadFNWRRAB",
+      "author": "Gelyn Pauly",
+      "rating": 5,
+      "text": "great guys, great card shop!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tKNGRqWlFhRU5JY0ZGRFQwVllaazlIU1RsS1EzYxAB",
+      "author": "Miranda Tilley",
+      "rating": 5,
+      "text": "Stopped in for the first time this week and was super happy with the amount of singles to go through as well…"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25sTFRESm9SMjVLVERoeldGQmZhVTVsUVd4WlMxRRAB",
+      "author": "Anna Linzy",
+      "rating": 5,
+      "text": "Best local card shop! Everyone is super helpful and they’ve got a great selection. Would definitely recommend!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xKSGJXRmpVbnBKVms1a1kxUmtWRE15U1RGV1dXYxAB",
+      "author": "Tyson brown",
+      "rating": 5,
+      "text": "Very hidden and friendly they also to trades"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tsa00zcFdkbXRJV0hoVFRWOWlXa1YwYmpGZk4wRRAB",
+      "author": "Fearless84",
+      "rating": 5,
+      "text": "Really good place for cards and good hits also good for trading"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25aNU0zWk5kemx3TkdGYU1qTmxOVTVzTVhCNFlXYxAB",
+      "author": "ZenForceTCG",
+      "rating": 5,
+      "text": "John was exceptional at helping facilitate a large trade between myself and another customer!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT25ob1ZGOVJNSGwyY0RWbmFsWkpaRkJyZDNOQ1puYxAB",
+      "author": "Jeremy F.",
+      "rating": 5,
+      "text": "Best shop in the mountain west and an owner with integrity who actually cares!"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2twR1lVUm5Yek5ZY2s5bExWSm9TR2xWYzNkMGMwRRAB",
+      "author": "Jessica Stevens",
+      "rating": 5,
+      "text": "Very friendly staff very welcoming and had what I wanted."
+    },
+    {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2w5aldtdGZjbUUzVTB4YVZ6UXRZMnN0ZFhBMVZrRRAB",
       "author": "Cristian Gonzalez",
       "rating": 5,
-      "date": "2026-10-22T17:22:22.132Z",
       "text": "Great deal on 30th!"
     },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2prelRsOURjM1pmT0drMVdIRlJSWEYwYUhVd1gwRRAB",
       "author": "Julian Munoz",
       "rating": 5,
-      "date": "2026-10-22T03:01:35.046Z",
       "text": "Awesome shop always has fair prices"
     },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2tSeVNsaG1jMVpyWkZvMWF6TTBUMXBxWm01NVpsRRAB",
       "author": "Plentymoon",
       "rating": 5,
-      "date": "2026-10-22T03:01:14.026Z",
       "text": "Awesome shop!"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xSMWREZDJUMEpMVVRKNU0wdDBValZKVG5wRk0yYxAB",
-      "author": "Christopher Calderon",
-      "rating": 5,
-      "date": "2026-10-18T06:40:37.454Z",
-      "text": "First time buying packs was a thrill! Lifestyle cards and collectibles is…"
     },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2xCdFdtbHhhREJCVmxWTU5WRmZaMmxRUlU1UGVIYxAB",
       "author": "Blaise Armstrong",
       "rating": 5,
-      "date": "2026-10-17T20:06:00.738Z",
-      "text": "Great selections, very knowledgeable staff, and overall very welcoming atmosphere. Great selection…"
+      "text": "Great selections, very knowledgeable staff, and overall very welcoming atmosphere."
     },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT25CblFqTTJSMHB1VldNNVZXOWxZMlpXYWswNU5sRRAB",
       "author": "Alan Acosta",
       "rating": 5,
-      "date": "2026-10-16T21:15:52.631Z",
       "text": null
     },
     {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2pCSVpYRmFhRWx1WVRkSFJGaFZaSFp5TmtSdldtYxAB",
       "author": "Jayden Rodriguez",
       "rating": 5,
-      "date": "2026-10-16T21:13:50.764Z",
       "text": "Great experience."
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xKRFJFd3RUbVF4YVdwSlRWQlZXSFptTjBaMGRFRRAB",
-      "author": "Jovanni Rod",
-      "rating": 5,
-      "date": "2026-10-16T21:12:54.274Z",
-      "text": "Great experience and great price"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pWU1dGSjRSSHBGYW5Gc1lVSlBabGwzT1ZKd1dtYxAB",
-      "author": "Dante Naranjo",
-      "rating": 5,
-      "date": "2026-10-16T21:12:45.966Z",
-      "text": "Great experience and good prices"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2paa1RsUkRaR3RJU2pkb1NGcE1Zakp3WDI5R2RGRRAB",
-      "author": "Austin Worring",
-      "rating": 5,
-      "date": "2026-10-15T23:56:27.962Z",
-      "text": "Sweet shop lots of selection"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT21wTlNubGtWbHBaWVZsRGF6RjRTRUZvV2prMWFFRRAB",
-      "author": "R H",
-      "rating": 5,
-      "date": "2026-10-15T23:48:11.209Z",
-      "text": "Sick"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2w5NWRWaGlVSFl3WmxaSlIwTk5kelJvVG05aU5tYxAB",
-      "author": "Elizabeth Esparza",
-      "rating": 5,
-      "date": "2026-10-15T23:47:55.851Z",
-      "text": "Great shop and a huge variety of sealed and singles. Definitely worth…"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pGNGFXdEZjMk5PUTFWNFowTTNSbXB6V2xONWEwRRAB",
-      "author": "Jon Ewaniuk",
-      "rating": 5,
-      "date": "2026-10-15T23:45:36.637Z",
-      "text": "They have alot of sealed and singles! It is a very nice…"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT21KdU5sSktNbTVtYm5rd2RIVlRURGhMV2toc1EyYxAB",
-      "author": "Joshua Hardy",
-      "rating": 5,
-      "date": "2026-10-15T23:43:22.451Z",
-      "text": "Come Check out Jake and JT they really chill guys and have…"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT21oSmJWWnJSSG80TlV0Uk1IRjZRM1ZWU1cxbmFuYxAB",
-      "author": "Alex Hartwig",
-      "rating": 5,
-      "date": "2026-10-15T01:11:31.762Z",
-      "text": "These guys are super nice and they know they’re just fun to…"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT21GUVVGZENNbVZuZVhCNmFHNUlNbXBhYjNsV2VtYxAB",
-      "author": "Anthony Trujillo",
-      "rating": 5,
-      "date": "2026-10-15T01:03:49.094Z",
-      "text": "Loved the vibe and the cards it was rad worth checking out"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2xoa2JucFpSMUUwZFdKaWFtVk1SalpvTW1KM01GRRAB",
-      "author": "logan rice",
-      "rating": 5,
-      "date": "2026-10-15T00:59:26.137Z",
-      "text": "Pretty good place if you're getting back into tcg, and they have…"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT25KRlFtUm1kelV6YkUwMFJsTjFWMnd6Y0ZCMmEyYxAB",
-      "author": "robert stover",
-      "rating": 5,
-      "date": "2026-10-15T00:58:13.084Z",
-      "text": "Good variety, fun employees 👍👍"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tWMk9FWmhPRXRMZEhGQ2JYcG1VRFpVUkhsbGRrRRAB",
-      "author": "Aly Samano",
-      "rating": 5,
-      "date": "2026-10-08T00:02:51.807Z",
-      "text": "Super awesome and helpful, only place I can peacefully look for Pokémon…"
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tST1NrMDFSRUpDU2poS2JqVlphblpMVDA4MWVtYxAB",
-      "author": "Carly Alaniz",
-      "rating": 5,
-      "date": "2026-10-08T00:02:45.968Z",
-      "text": "Great service and great selection of cards"
     }
   ]
 }

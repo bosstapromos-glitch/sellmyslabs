@@ -221,6 +221,7 @@
 .faq details[open] summary span {
   transform: rotate(45deg);
 }
+.faq details p a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 3px; }
 .faq details p {
   font-size: 14px;
   max-width: 72ch;

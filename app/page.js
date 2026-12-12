@@ -36,7 +36,8 @@ const businessData = {
       url: "https://www.sellmyslabs.net",
       telephone: "+1-208-613-5529",
       email: "lifestylecardandcollectibles@gmail.com",
-      image: "https://www.sellmyslabs.net/opengraph-image",
+      hasMap: BUSINESS.google,
+      image: featuredSlabs.map(({ file }) => `https://www.sellmyslabs.net/images/slabs/${file}`),
       description:
         "Trading card shop in Twin Falls, Idaho. Buy and sell graded cards, raw cards and sealed products through SellMySlabs.",
       address: {
@@ -47,7 +48,7 @@ const businessData = {
         postalCode: "83301",
         addressCountry: "US",
       },
-      sameAs: ["https://share.google/e0YnqDkZi036YkURF"],
+      sameAs: [BUSINESS.google],
     },
   ],
 };
@@ -72,7 +73,7 @@ export default function Home() {
               Sell your <span>collection.</span>
             </h1>
             <p className={styles.intro}>
-              We buy and consign graded cards, raw cards and sealed products.
+              Sell or consign graded and raw Pokémon cards, sports cards and sealed products.
             </p>
           </div>
           <figure className={styles.slab}>
@@ -161,8 +162,9 @@ export default function Home() {
             <h2 id="shop-heading">Visit our Twin Falls shop</h2>
             <address>
               <strong>{BUSINESS.name}</strong>
-              <a href={BUSINESS.google} target="_blank" rel="noreferrer">{BUSINESS.address}</a>
+              <a href={BUSINESS.directions} target="_blank" rel="noreferrer">{BUSINESS.address}</a>
             </address>
+            <a className={styles.quietLink} href="/sell-cards-twin-falls">What to bring to the shop</a>
           </div>
           <div className={styles.shopDetails}>
             <a className="button secondary" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
@@ -189,7 +191,12 @@ export default function Home() {
                   {question}
                   <span aria-hidden="true">+</span>
                 </summary>
-                <p>{answer}</p>
+                <p>
+                  {answer}
+                  {question === "What can I sell?" && (
+                    <> <a href="/sell-graded-cards">How to sell graded cards</a></>
+                  )}
+                </p>
               </details>
             ))}
           </div>

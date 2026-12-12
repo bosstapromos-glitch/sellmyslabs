@@ -92,7 +92,9 @@ test("100 separate private uploads resolve in order, persist together, reject st
     await assert.rejects(stagePhoto("invalid", jpeg(), deps), /reload/);
     let notified = 0;
     const pending = [];
+    const conversions = [];
     const submit = createSubmissionHandler({
+      onConversion: source => conversions.push(source),
       db: () => sql,
       put,
       del,
@@ -131,6 +133,7 @@ test("100 separate private uploads resolve in order, persist together, reject st
           ],
         }),
       );
+      body.set("source", "graded");
       body.set("uploads", JSON.stringify(tokens));
       return new Request("https://example.com/api/submissions", {
         method: "POST",
@@ -140,12 +143,14 @@ test("100 separate private uploads resolve in order, persist together, reject st
     const response = await submit(submitRequest());
     assert.equal(response.status, 201, JSON.stringify(await response.json()));
     await Promise.all(pending);
+    assert.deepEqual(conversions, ["graded"]);
     assert.equal(notified, 1);
     assert.equal(
       (await submit(submitRequest())).status,
       200,
       "Lost response retry does not duplicate the submission",
     );
+    assert.deepEqual(conversions, ["graded"]);
     assert.equal(notified, 1);
     assert.equal(
       (await sql.query("SELECT photos FROM submissions WHERE id=$1", [id]))[0]

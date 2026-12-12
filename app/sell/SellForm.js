@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@clerk/nextjs";
 import { GRADERS, CATEGORIES, ITEM_TYPES, itemDetails } from "../../lib/site";
 import { submissionSchema } from "../../lib/validation";
 import { stepErrors } from "../../lib/sell-validation";
@@ -19,6 +20,7 @@ import {
   hasCollectionDetails,
   initialSaleMethod,
 } from "../../lib/draft";
+import { requestSource } from "../../lib/request-source";
 import { requestJSON } from "../../lib/request-json";
 import useUnsavedChanges from "../components/useUnsavedChanges";
 import { Field, PhotoList } from "./SellFields";
@@ -41,6 +43,17 @@ const stages = ["Items", "Contact", "Review"];
 const titles = ["Your collection", "Contact details", "Review your request"];
 
 export default function SellForm() {
+  return process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+    ? <AccountForm />
+    : <CollectionForm signedIn={false} />;
+}
+
+function AccountForm() {
+  const { isLoaded, isSignedIn } = useAuth();
+  return <CollectionForm signedIn={isLoaded ? isSignedIn : undefined} />;
+}
+
+function CollectionForm({ signedIn }) {
   const [draft, setDraft] = useState(emptyDraft);
   const consignment = draft.saleMethod === "consignment";
   const [ready, setReady] = useState(false);
@@ -66,6 +79,7 @@ export default function SellForm() {
   const files = useRef(null);
   const camera = useRef(null);
   const account = useAccountDraft({
+    signedIn,
     draft,
     photos,
     ready,
@@ -330,6 +344,9 @@ export default function SellForm() {
       const data = new FormData();
       data.set("data", JSON.stringify(parsed.data));
       if (revision) data.set("draftVersion", String(revision));
+      if (navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl) {
+        data.set("source", requestSource(document.referrer, window.location.origin));
+      }
       data.set("uploads", JSON.stringify(photos.map((photo) => photo.token)));
       const result = await requestJSON(
         "/api/submissions",

@@ -6,7 +6,7 @@
   max-width: 690px;
   margin-bottom: 24px;
 }
-.intro h1 {
+.intro h1, .loadingTitle {
   font-size: clamp(32px, 5vw, 46px);
   line-height: 1.08;
   margin-bottom: 18px;
@@ -50,6 +50,7 @@
 }
 .resultsHeading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -253,7 +254,7 @@
 .details { min-width: 0; overflow-wrap: anywhere; }
 .resultsHeading a { flex-shrink: 0; }
 @media (max-width: 540px) {
-  .intro h1 { margin-bottom: 8px; }
+  .intro h1, .loadingTitle { margin-bottom: 8px; }
   .resultsHeading { margin-top: 20px; }
   .notice { line-height: 1.5; }
   .pagination { font-size: 13px; }

@@ -240,7 +240,7 @@ details p {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr repeat(3, 1fr);
   gap: 20px 32px;
 }
 .footer-top .brand { min-height: 44px; }
@@ -524,6 +524,7 @@ textarea {
   }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 12px; }
   .footer-top > div { grid-column: 1 / -1; }
+  .footer-top nav:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
   .site-footer { padding: 24px var(--gutter) 16px; }
   .footer-bottom { flex-direction: column-reverse; align-items: flex-start; margin-top: 14px; gap: 10px; }
   .footer-bottom > div { column-gap: 14px; }

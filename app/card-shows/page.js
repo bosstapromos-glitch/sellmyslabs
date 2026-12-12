@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { publicMetadata } from "../../lib/search";
 import { Header, Footer } from "../components/Shell";
 import {
   directoryDay,
@@ -8,26 +10,43 @@ import {
 } from "../../lib/card-shows";
 import styles from "./shows.module.css";
 
-const title = "Card Show Directory";
-const description =
-  "Find card shows by city, state or show name. Browse dates, venues and source listings from TCDB and the Lifestyle card-show directory.";
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical: "/card-shows" },
-  openGraph: {
-    title: `${title} | SellMySlabs`,
-    description,
-    url: "/card-shows",
-  },
-};
-
-export default async function CardShows({ searchParams }) {
-  const [params, data] = await Promise.all([searchParams, loadShowDirectory()]);
+// Metadata and page content must come from the same snapshot and local date.
+const directory = cache(async () => {
+  const data = await loadShowDirectory();
   const today = directoryDay();
   const archiveOnly = data.shows.length > 0 && !data.shows.some(show => show.date >= today);
-  const result = selectShows(data.shows, archiveOnly && !params.when
-    ? { ...params, when: "past" } : params, today);
+  return { data, today, archiveOnly };
+});
+
+const resultsFor = cache(async (params) => {
+  const { data, today, archiveOnly } = await directory();
+  const result = selectShows(data.shows,
+    archiveOnly && !params.when ? { ...params, when: "past" } : params, today);
+  return { data, archiveOnly, result };
+});
+
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const { result, archiveOnly } = await resultsFor(params);
+  const filtered = Boolean(result.q || result.region);
+  const archive = result.when === "past" && !(archiveOnly && result.page === 1);
+  const canonical = showDirectoryUrl({
+    when: archive ? "past" : "upcoming",
+    page: filtered ? 1 : result.page,
+  });
+  const title = (archive ? "Past Card Shows" : "Card Show Directory") +
+    (result.page > 1 ? ` – Page ${result.page}` : "");
+  const meta = publicMetadata(canonical, title,
+    archive ? "Browse previous trading card shows by date, city and venue. Check the directory for upcoming events."
+      : "Find sports card and Pokémon shows by city, state or venue. Check dates, hours and organizer links, or browse past events.");
+  if (filtered || (params.page && String(result.page) !== params.page)) {
+    return { ...meta, robots: { index: false, follow: true }, alternates: {} };
+  }
+  return meta;
+}
+
+export default async function CardShows({ searchParams }) {
+  const { data, archiveOnly, result } = await resultsFor(await searchParams);
   const regions = [
     ...new Map(
       data.shows
@@ -108,6 +127,9 @@ export default async function CardShows({ searchParams }) {
                 <a className="text-link" href="/card-shows">
                   Reset filters
                 </a>
+              )}
+              {result.when === "upcoming" && !result.q && !result.region && (
+                <a className="text-link" href="/card-shows?when=past">Browse past shows</a>
               )}
             </div>
             {result.when === "past" && !archiveOnly && (

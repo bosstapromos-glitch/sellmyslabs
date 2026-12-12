@@ -26,17 +26,23 @@ export function Footer({ compact = false, home = false }) {
           <Brand />
           <p>{BUSINESS.name}</p>
           {!home && (
-            <a href={BUSINESS.google} target="_blank" rel="noreferrer">
+            <a href={BUSINESS.directions} target="_blank" rel="noreferrer">
               {BUSINESS.address}
             </a>
           )}
         </div>
         <nav aria-label="Explore">
-          <a href="/sell?method=direct">Get an offer</a>
+          <a href="/sell">Start a request</a>
           <a href="/consignment">Consignment</a>
           <a href="/card-shows">Card shows</a>
         </nav>
+        <nav aria-label="Selling guides">
+          <a href="/sell-graded-cards">Graded cards</a>
+          <a href="/sell-pokemon-cards">Pokémon cards</a>
+          <a href="/sell-sports-cards">Sports cards</a>
+        </nav>
         <nav aria-label="Help">
+          <a href="/sell-cards-twin-falls">Twin Falls shop</a>
           <a href="/#faq">Common questions</a>
           <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
           <a href={`mailto:${BUSINESS.email}`}>Email the shop</a>

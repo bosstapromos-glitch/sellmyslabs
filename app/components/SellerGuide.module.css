@@ -1,0 +1,45 @@
+.guide {
+  width: min(100% - 2 * var(--gutter), 920px);
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 68px) 0 32px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 28%;
+  gap: 7%;
+  align-items: center;
+  padding-bottom: clamp(26px, 4vw, 52px);
+}
+.photo { width: min(85%, 180px); height: auto; justify-self: center; }
+.guide h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
+.guide p { color: var(--muted); font-size: 17px; margin: 0; line-height: 1.58; }
+.intro p { font-size: clamp(17px, 2vw, 20px); margin-top: 16px; max-width: 48ch; }
+.intro address { margin-top: 18px; font-style: normal; line-height: 1.55; }
+.intro strong { display: block; }
+.row {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 5%;
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+}
+.row h2 { font-size: 21px; letter-spacing: -.025em; line-height: 1.27; margin: 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 24px; margin-top: 24px; }
+.guide a:not(:global(.button)) { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--blue-ink); }
+.guide a:not(:global(.button)):hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .intro { gap: 12px; grid-template-columns: minmax(0, 1fr) 24%; }
+  .intro > div { display: contents; }
+  .guide h1 { font-size: clamp(31px, 7.6vw, 42px); }
+  .photo { grid-area: 1 / 2; width: 100%; max-width: 92px; }
+  .intro p, .intro address, .intro .actions { grid-column: 1 / -1; margin-top: 0; }
+  .guide p { font-size: 16px; }
+  .row { display: block; padding-block: 20px; }
+  .row h2 { font-size: 19px; margin-bottom: 7px; }
+  .actions { gap: 4px 16px; margin-top: 8px; }
+  .actions :global(.button) { padding-inline: 16px; }
+}
+@media (max-width: 385px) {
+  .actions { flex-direction: column; }
+  .actions :global(.button) { width: 100%; }
+}

@@ -9,6 +9,7 @@ const snapshot = (draft, photos) => ({
   photos: photos.map(({ token, name }) => ({ token, name })),
 });
 export default function useAccountDraft({
+  signedIn,
   draft,
   photos,
   ready,
@@ -67,8 +68,16 @@ export default function useAccountDraft({
       setLoading(false);
     }
   }
+  // If the identity script is delayed, fall back to the existing server check
+  // so a blocked script cannot prevent a guest from starting a request.
+  const [checkServer, setCheckServer] = useState(false);
   useEffect(() => {
-    if (!ready || init.current) return;
+    if (signedIn !== undefined) return;
+    const timer = setTimeout(() => setCheckServer(true), 3000);
+    return () => clearTimeout(timer);
+  }, [signedIn]);
+  useEffect(() => {
+    if (!ready || init.current || (signedIn === undefined && !checkServer)) return;
     init.current = true;
     const id = new URLSearchParams(window.location.search).get("draft");
     setRequested(!!id);
@@ -77,6 +86,10 @@ export default function useAccountDraft({
         // A guest can still submit when account services are not configured.
         if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
           if (id) setError("Account sign-in is unavailable. Try again later to open this draft.");
+          return;
+        }
+        if (signedIn === false) {
+          if (id) setError("Sign in with the email you used to save this draft.");
           return;
         }
         const session = await requestJSON("/api/account/drafts");
@@ -95,7 +108,7 @@ export default function useAccountDraft({
         setLoading(false);
       }
     })();
-  }, [ready]);
+  }, [ready, signedIn, checkServer]);
   function save() {
     const captured = latest.current;
     const job = queue.current.then(async () => {

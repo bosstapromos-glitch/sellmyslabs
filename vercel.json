@@ -1,1 +1,6 @@
-{ "crons": [{ "path": "/api/jobs/notifications", "schedule": "0 * * * *" }] }
+{
+  "crons": [
+    { "path": "/api/jobs/notifications", "schedule": "0 * * * *" },
+    { "path": "/api/jobs/show-coverage", "schedule": "15 15 * * *" }
+  ]
+}
