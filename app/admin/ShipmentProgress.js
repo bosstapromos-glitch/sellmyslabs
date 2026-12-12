@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { inspectionWindow } from "../../lib/inspection-policy";
 import ShippingProgress from "../components/ShippingProgress";
 import { requestJSON } from "../../lib/request-json";
 import styles from "../components/ShippingProgress.module.css";
@@ -119,7 +120,7 @@ export default function ShipmentProgress({
           </label>
           <p className="hint">
             {next === "received"
-              ? "Use the actual delivery time. This starts the 72-hour inspection window."
+              ? `Use the actual delivery time. Inspection is due within ${inspectionWindow(shipment.inspectionHours)} of delivery.`
               : next === "inspected"
                 ? "Confirm only when the items match the current accepted offer."
                 : "Mark this only after you have sent payment. This button does not transfer money."}{" "}

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { inspectionWindow } from "../lib/inspection-policy.js";
 import { PGlite } from "@electric-sql/pglite";
 import {
   trackingSchema,
@@ -11,6 +12,13 @@ import {
   SAVE_TRACKING_SQL,
   SAVE_PROGRESS_SQL,
 } from "../lib/shipping.js";
+
+test("shipping guidance follows the saved inspection window for slabs, standard and legacy offers", () => {
+  for (const [saved, label] of [["336", "14 days"], [72, "72 hours"], [null, "72 hours"]]) {
+    const shipment = publicShipment({ inspection_hours: saved });
+    assert.equal(inspectionWindow(shipment.inspectionHours), label);
+  }
+});
 
 test("tracking input produces only allowlisted carrier URLs and accepts printed spacing", () => {
   const input = trackingSchema.parse({

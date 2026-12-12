@@ -1,3 +1,4 @@
+import { inspectionHours, inspectionWindow } from "../../lib/inspection-policy";
 import { journeyTime } from "../../lib/shipping";
 import styles from "./ShippingProgress.module.css";
 
@@ -59,14 +60,11 @@ export default function ShippingProgress({ shipment }) {
       {shipment.receivedAt && !shipment.inspectedAt && !shipment.closed && (
         <p className="hint">
           Inspection is due within{" "}
-          {shipment.inspectionHours === 336
-            ? "14 days (1–2 weeks)"
-            : "72 hours"}{" "}
-          of delivery, under your accepted offer:{" "}
+          {inspectionWindow(shipment.inspectionHours)} of delivery. Due by{" "}
           {journeyTime(
             new Date(
               new Date(shipment.receivedAt).getTime() +
-                (shipment.inspectionHours || 72) * 3600000,
+                inspectionHours(shipment.inspectionHours) * 3600000,
             ),
           )}{" "}
           MT.
