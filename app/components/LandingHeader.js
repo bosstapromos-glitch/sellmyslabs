@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Brand from "./Brand";
+import { useAuth } from "@clerk/nextjs";
 import styles from "../Home.module.css";
 
 const links = [
@@ -11,6 +12,15 @@ const links = [
   ["/card-shows", "Card shows"],
   ["/#our-shop", "Our shop"],
 ];
+
+function AccountLink() {
+  const { isSignedIn } = useAuth();
+  return (
+    <a className={styles.signIn} href={isSignedIn ? "/account" : "/sign-in"}>
+      {isSignedIn ? "Account" : "Sign in"}
+    </a>
+  );
+}
 
 export default function LandingHeader() {
   const path = usePathname();
@@ -40,10 +50,10 @@ export default function LandingHeader() {
           {navigation}
         </nav>
         <div className={styles.headerActions}>
-          {path !== "/" && <a className={styles.sellLink} href="/sell">Get an offer</a>}
-          <a className={styles.signIn} href="/sign-in">
-            Sign in
-          </a>
+          {path !== "/" && <a className={styles.sellLink} href="/sell?method=direct">Get an offer</a>}
+          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+            ? <AccountLink />
+            : <a className={styles.signIn} href="/sign-in">Sign in</a>}
           <details
             ref={menu}
             className={styles.menu}
@@ -65,7 +75,7 @@ export default function LandingHeader() {
               }}
             >
               {navigation}
-              <a href="/sell">Get an offer</a>
+              <a href="/sell?method=direct">Get an offer</a>
             </nav>
           </details>
         </div>

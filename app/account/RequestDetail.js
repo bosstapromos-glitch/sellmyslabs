@@ -1,5 +1,6 @@
 import PurchaseOfferSummary from "./PurchaseOfferSummary";
 import ConsignmentApprovals from "./ConsignmentApprovals";
+import { decisionsClosed, pendingApproval } from "../../lib/customer-records";
 import { saleMethodLabel } from "../../lib/sale-method";
 import { CONSIGNMENT_PAYMENT } from "../../lib/consignment";
 import Link from "next/link";
@@ -33,11 +34,11 @@ export default function RequestDetail({ request, id }) {
       </div>
       <ConsignmentApprovals
         approvals={request.consignmentApprovals}
-        closed={request.closed}
+        closed={decisionsClosed(request)}
       />
       <PurchaseOfferSummary
         offer={request.offer}
-        closed={request.closed}
+        closed={decisionsClosed(request)}
         records={request.purchaseRecords}
       />
       {!request.offer && (
@@ -45,7 +46,7 @@ export default function RequestDetail({ request, id }) {
           {request.closed
             ? "This request is closed. Contact the shop if you need help."
             : request.stage === "Paid"
-              ? "The shop has marked this request Paid."
+              ? "The shop marked this request as paid."
               : request.saleMethod === "consignment"
                 ? {
                     "Payment sent":
@@ -59,15 +60,10 @@ export default function RequestDetail({ request, id }) {
                     "Awaiting items":
                       "We’re waiting for your items. Follow the delivery instructions agreed with the shop.",
                   }[request.stage] ||
-                  (request.consignmentApprovals?.some(
-                    (approval) =>
-                      approval.isCurrent &&
-                      !approval.acceptedAt &&
-                      !approval.respondedAt,
-                  )
-                    ? "An approval is ready. Review the arrangement or buyer offer above to respond."
+                  (pendingApproval(request)
+                    ? "Review the pending arrangement or buyer offer above."
                     : "Your consignment request is saved. Your arrangement and buyer offers will appear here for approval. We’ll email you when they’re ready.")
-                : "Your request is saved. We’ll email you when your offer is ready."}
+                : "We’ll email you with an offer or an update."}
         </p>
       )}
       {request.offer?.acceptedAt && request.offer.url && (
@@ -76,9 +72,7 @@ export default function RequestDetail({ request, id }) {
       {request.saleMethod === "consignment" && (
         <section className={styles.notice}>
           <p>
-            Your asking prices are sale-price targets before fees and our share.
-            We’ll aim for your targets and ask for approval before accepting
-            buyer offers.
+            Your asking prices are before fees and our share. You approve each buyer offer.
           </p>
           <p>{CONSIGNMENT_PAYMENT}</p>
           <a className="text-link" href="/consignment">

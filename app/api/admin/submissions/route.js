@@ -16,6 +16,7 @@ import {
   deliverOffer,
   offerEmailSummary,
 } from "../../../../lib/offer-delivery";
+import { INBOX_SQL } from "../../../../lib/inbox";
 import { db } from "../../../../lib/db";
 import {
   prepareOfferPhotos,
@@ -54,8 +55,7 @@ export async function GET(request) {
         { headers: { "Cache-Control": "no-store" } },
       );
     }
-    const rows =
-      await sql`SELECT id,created_at,seller_name,status,sale_method,jsonb_array_length(cards) AS card_count,notified_at FROM submissions ORDER BY created_at DESC LIMIT 500`;
+    const rows = await sql.query(INBOX_SQL, []);
     return Response.json(
       { submissions: rows },
       { headers: { "Cache-Control": "no-store" } },

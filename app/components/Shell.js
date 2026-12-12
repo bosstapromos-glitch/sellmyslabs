@@ -3,7 +3,7 @@ import { BUSINESS } from "../../lib/site";
 
 export { default as Header } from "./LandingHeader";
 
-export function Footer({ compact = false }) {
+export function Footer({ compact = false, home = false }) {
   if (compact)
     return (
       <footer className="task-footer wrap">
@@ -24,34 +24,30 @@ export function Footer({ compact = false }) {
       <div className="footer-top">
         <div>
           <Brand />
-          <p>
-            Operated by {BUSINESS.name}.
-          </p>
+          <p>{BUSINESS.name}</p>
+          {!home && (
+            <a href={BUSINESS.google} target="_blank" rel="noreferrer">
+              {BUSINESS.address}
+            </a>
+          )}
         </div>
-        <div>
-          <h2>Visit our shop</h2>
-          <a href={BUSINESS.google} target="_blank" rel="noreferrer">
-            {BUSINESS.address}
-          </a>
-          <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
-        </div>
-        <div>
-          <h2>Here to help</h2>
-          <a href="/sell">Get an offer</a>
+        <nav aria-label="Explore">
+          <a href="/sell?method=direct">Get an offer</a>
+          <a href="/consignment">Consignment</a>
+          <a href="/card-shows">Card shows</a>
+        </nav>
+        <nav aria-label="Help">
           <a href="/#faq">Common questions</a>
-          <a href="/card-shows">Card show directory</a>
-          <a href={BUSINESS.google} target="_blank" rel="noreferrer">
-            Read our Google reviews
-          </a>
-          <a href={`mailto:${BUSINESS.email}`}>Email the team</a>
-        </div>
+          <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
+          <a href={`mailto:${BUSINESS.email}`}>Email the shop</a>
+        </nav>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} SellMySlabs</span>
         <div>
           <a href="/privacy">Privacy</a>
           <a href="/purchase-terms">Purchase terms</a>
-          <a href="/sign-in">Sign in</a>
+          <a href="/account">Your account</a>
         </div>
       </div>
     </footer>

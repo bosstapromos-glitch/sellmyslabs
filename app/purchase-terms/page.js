@@ -29,7 +29,7 @@ export default function Page() {
     <>
       <Header />
       <main id="main" className="wrap prose">
-        <h1>Direct purchase terms</h1>
+        <h1 id="direct-title">Direct purchase terms</h1>
         <p>
           SellMySlabs is operated by {BUSINESS.name}. Review these terms before
           agreeing to sell your cards or products. Your offer link lists the
@@ -43,7 +43,7 @@ export default function Page() {
           has separate sale, fee and payout arrangements that we confirm with
           you.
         </p>
-        <PurchaseTerms terms={PURCHASE_TERMS} />
+        <PurchaseTerms standalone terms={PURCHASE_TERMS} />
         <p>
           Questions before you agree?{" "}
           <a className="text-link" href={BUSINESS.phoneHref}>

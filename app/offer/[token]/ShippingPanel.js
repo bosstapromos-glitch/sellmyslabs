@@ -180,10 +180,11 @@ export default function ShippingPanel({ token }) {
           </div>
         </div>
       )}
-      <p className="hint">
-        Updates here are confirmed by you and the shop. Use Track package for
-        the carrier’s latest scans.
-      </p>
+      {shipment?.trackingUrl && (
+        <p className="hint">
+          You and the shop confirm these steps. Use Track package for carrier updates.
+        </p>
+      )}
       {!formError && errorMessage}
       {shipment?.canEdit && !shipment.shippedAt && trackingForm}
       {shipment && <ShippingProgress shipment={shipment} />}

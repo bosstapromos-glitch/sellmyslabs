@@ -108,7 +108,7 @@ export default function Home() {
             </figcaption>
           </figure>
           <div className={styles.heroActions}>
-            <a className="button" href="/sell">
+            <a className="button" href="/sell?method=direct">
               Get an offer
             </a>
             <a className={styles.quietLink} href="/consignment">
@@ -122,7 +122,7 @@ export default function Home() {
             <p>
               Slab inspection takes{" "}
               <strong>1–2 weeks after delivery.</strong>{" "}
-              <a href="/purchase-terms">See terms</a>
+              <a href="/purchase-terms#inspection">See terms</a>
             </p>
           </aside>
         </section>
@@ -132,20 +132,20 @@ export default function Home() {
             <h2 id="steps-heading">How it works</h2>
             <div className={styles.processGrid}>
               <ol className={styles.steps}>
-                <li><h3>Show us your cards</h3><p>Add clear photos, item details and any prices you have in mind.</p></li>
+                <li><h3>Share your collection</h3><p>Add photos, item details and an optional asking price.</p></li>
                 <li><h3>Review the offer</h3><p>Accept, decline or counter in your account.</p></li>
                 <li><h3>Arrange delivery</h3><p>Confirm the details with us before shipping, then add tracking.</p></li>
               </ol>
               <div className={styles.paths}>
                 <article>
                   <h3>Sell directly</h3>
-                  <p>Get one offer for the collection. We initiate payment the day your items pass inspection.</p>
-                  <a className={styles.quietLink} href="/sell">Get an offer</a>
+                  <p>One price for your collection. We send payment the day it passes inspection.</p>
+                  <a className={styles.quietLink} href="/sell?method=direct">Get an offer</a>
                 </article>
                 <article>
                   <h3>Consign with us</h3>
-                  <p>Set your target prices. We sell in store and on eBay, and you approve buyer offers.</p>
-                  <a className={styles.quietLink} href="/consignment">See rates and fees</a>
+                  <p>We sell in store and on eBay. You approve the buyer’s offer.</p>
+                  <a className={styles.quietLink} href="/consignment#rates">See rates and fees</a>
                 </article>
               </div>
             </div>
@@ -159,27 +159,15 @@ export default function Home() {
         >
           <div>
             <h2 id="shop-heading">Visit our Twin Falls shop</h2>
-            <p>{BUSINESS.name}</p>
-            <a className={styles.quietLink} href={`mailto:${BUSINESS.email}`}>
-              Email our team
-            </a>
+            <address>
+              <strong>{BUSINESS.name}</strong>
+              <a href={BUSINESS.google} target="_blank" rel="noreferrer">{BUSINESS.address}</a>
+            </address>
           </div>
-          <address className={styles.shopDetails}>
-
-            <p>
-              1339 Filer Ave E, Unit B<br />
-              Twin Falls, ID 83301
-            </p>
-            <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
-            <a
-              className={styles.quietLink}
-              href={BUSINESS.google}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Find us on Google
-            </a>
-          </address>
+          <div className={styles.shopDetails}>
+            <a className="button secondary" href={BUSINESS.phoneHref}>Call {BUSINESS.phone}</a>
+            <a className={styles.quietLink} href={`mailto:${BUSINESS.email}`}>Email the shop</a>
+          </div>
         </section>
 
         <div className={styles.reviews}>
@@ -192,7 +180,7 @@ export default function Home() {
           aria-labelledby="faq-heading"
         >
           <div>
-            <h2 id="faq-heading">Questions?</h2>
+            <h2 id="faq-heading">Common questions</h2>
           </div>
           <div>
             {FAQS.map(([question, answer]) => (
@@ -207,28 +195,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          className={`${styles.container} ${styles.shows}`}
-          aria-labelledby="shows-heading"
-        >
-          <div>
-            <h2 id="shows-heading">Card shows near you</h2>
-          </div>
-          <a className={styles.quietLink} href="/card-shows">
-            Browse card shows
-          </a>
-        </section>
-
         <section className={styles.final} aria-labelledby="start-heading">
           <div className={styles.container}>
-            <h2 id="start-heading">Ready to sell?</h2>
-            <a className="button" href="/sell">
+            <h2 id="start-heading">What would you like to sell?</h2>
+            <a className="button" href="/sell?method=direct">
               Get an offer
             </a>
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer home />
     </div>
   );
 }

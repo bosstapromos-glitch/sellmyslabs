@@ -19,8 +19,7 @@ export default async function Page() {
         <section className={styles.empty}>
           <h2>No saved drafts.</h2>
           <p>
-            Start a request while signed in. Your draft saves automatically so
-            you can continue on another device.
+            Add an item or photo to start a draft.
           </p>
         </section>
       )}

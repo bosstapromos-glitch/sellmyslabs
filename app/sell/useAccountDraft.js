@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { requestJSON } from "../../lib/request-json";
 import { clearDraftPhotos } from "../../lib/draft-photos";
-import { DRAFT_KEY, hasDraftContent } from "../../lib/draft";
+import { DRAFT_KEY, hasCollectionDetails } from "../../lib/draft";
 
 const snapshot = (draft, photos) => ({
   data: { ...draft, consent: false },
@@ -36,7 +36,7 @@ export default function useAccountDraft({
   const latest = useRef({ draft, photos, signature });
   latest.current = { draft, photos, signature };
   const blocked = requested && !active;
-  const hasContent = hasDraftContent(draft) || photos.length > 0;
+  const hasContent = hasCollectionDetails(draft, photos.length);
   const dirty =
     (active || (!!user && !blocked && hasContent)) &&
     signature !== savedSignature;

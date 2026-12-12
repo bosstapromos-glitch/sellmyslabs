@@ -34,6 +34,12 @@ export default function Page() {
           SellMySlabs is operated by {BUSINESS.name}. This notice explains how
           this website handles information you provide when requesting an offer.
         </p>
+        <nav aria-label="Privacy topics" className="policy-links">
+          <a href="#drafts">Saved drafts</a>
+          <a href="#device">On your device</a>
+          <a href="#choices">Your choices</a>
+          <a href="#contact">Contact</a>
+        </nav>
         <h2>What we collect</h2>
         <p>
           We collect the name, email, phone number, preferred contact method, card and product
@@ -76,7 +82,7 @@ export default function Page() {
           notes and private valuation tools are not shared with customer
           accounts.
         </p>
-        <h2>Drafts saved to your account</h2>
+        <h2 id="drafts">Drafts saved to your account</h2>
         <p>
           When you’re signed in, your draft details and photo references save
           automatically and privately to your account as you fill out the form.
@@ -88,7 +94,7 @@ export default function Page() {
           account draft removes it from your account; uploaded photos follow the
           deletion schedule above.
         </p>
-        <h2>Information on your device</h2>
+        <h2 id="device">Information on your device</h2>
         <p>
           When you’re not signed in, the request form saves a draft in this
           browser so you can continue later. Small photo previews and private
@@ -98,7 +104,7 @@ export default function Page() {
           saved details and photo previews, particularly on a shared device.
           Sign-in uses a secure session cookie.
         </p>
-        <h2>Your choices</h2>
+        <h2 id="choices">Your choices</h2>
         <p>
           You can request access, a correction, or deletion of your submission
           by contacting us. We may need to retain records connected to completed
@@ -106,7 +112,7 @@ export default function Page() {
           details, identity documents or other sensitive information in your
           request.
         </p>
-        <h2>Contact us</h2>
+        <h2 id="contact">Contact us</h2>
         <p>
           <a className="text-link" href={`mailto:${BUSINESS.email}`}>
             {BUSINESS.email}

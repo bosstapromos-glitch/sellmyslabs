@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SellForm.module.css";
 import PhotoPager, { PHOTO_PAGE_SIZE } from "../components/PhotoPager";
 import { photoPreview } from "../../lib/prepare-photo";
@@ -76,13 +76,20 @@ function Photo({ file, index, onRemove, disabled }) {
 
 export function PhotoList({ photos, onRemove = undefined, disabled = false }) {
   const [page, setPage] = useState(0);
+  const previousCount = useRef(photos.length);
+  const editable = Boolean(onRemove);
+  useEffect(() => {
+    if (editable && photos.length > previousCount.current)
+      setPage(Math.floor((photos.length - 1) / PHOTO_PAGE_SIZE));
+    previousCount.current = photos.length;
+  }, [photos.length, editable]);
   const current = Math.min(
     page,
     Math.max(0, Math.ceil(photos.length / PHOTO_PAGE_SIZE) - 1),
   );
   return (
     <>
-      <ul className={styles.photoList} aria-label="Attached photos">
+      <ul className={styles.photoList} data-review={!editable || undefined} aria-label="Attached photos">
         {photos
           .slice(current * PHOTO_PAGE_SIZE, (current + 1) * PHOTO_PAGE_SIZE)
           .map((file, offset) => {

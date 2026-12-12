@@ -36,7 +36,7 @@ export default async function Page() {
         )}
         <p className={styles.muted}>
           An account is optional. You can still{" "}
-          <a className="text-link" href="/sell">
+          <a className="text-link" href="/sell?method=direct">
             request an offer
           </a>{" "}
           without one.

@@ -82,3 +82,12 @@
     padding-block: 32px 48px;
   }
 }
+
+.endActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 760px) {
+  .endActions { justify-content: center; }
+  .endActions :global(.button) { width: 100%; }
+  .intro a:last-child { display: flex; width: fit-content; margin-inline: auto; }
+  .columns { margin-top: 14px; padding-block: 24px; }
+}
+.columns h2[id] { scroll-margin-top: 96px; }

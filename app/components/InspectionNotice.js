@@ -7,7 +7,7 @@ export default function InspectionNotice({
 }) {
   const link = (
     <a
-      href={consignment ? "/consignment" : "/purchase-terms"}
+      href={consignment ? "/consignment#approval" : "/purchase-terms#inspection"}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -25,7 +25,7 @@ export default function InspectionNotice({
         aria-label="Slab inspection time"
       >
         <p>
-          High demand: allow <strong>1–2 weeks after delivery</strong> for slab
+          Due to high demand, allow <strong>1–2 weeks after delivery</strong> for slab
           inspection. {link}
         </p>
       </aside>

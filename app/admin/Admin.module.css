@@ -451,3 +451,19 @@
 .internal > p {
   margin: 12px 0 20px;
 }
+
+.page :global(.badge[data-attention]) { color: #9e241a; font-weight: 600; }
+.page :global(.inbox-item) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; }
+.page :global(.inbox-item .badge) { grid-column: 2; grid-row: 1; margin: 0; }
+.page :global(.inbox-item small) { grid-column: 1 / -1; margin: 0; font-size: 13px; }
+.page :global(.inbox-item strong) { overflow-wrap: anywhere; }
+.page :global(.inbox-item .badge) { max-width: 142px; white-space: normal; text-align: right; }
+@media (max-width: 600px) {
+  .page { padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
+  .page :global(.inbox-item) { padding: 16px 8px; }
+  .page :global(.admin-toolbar > div button) { min-height: 44px; }
+  .page :global(.admin-toolbar > div button:first-child) { padding-inline-start: 0; }
+}
+@media (max-width: 360px) {
+  .page :global(.inbox-item .badge) { max-width: 112px; }
+}

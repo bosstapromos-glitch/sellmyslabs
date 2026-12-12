@@ -12,8 +12,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .section h2 {
   margin: 0;
@@ -38,13 +38,13 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: #c6d7eb transparent;
-  padding: 4px 2px 16px;
+  padding: 4px 0 12px;
   overscroll-behavior-x: contain;
 }
 .review {
   flex: 0 0 calc((100% - 40px) / 3);
   min-width: 0;
-  padding: 16px 16px 8px 0;
+  padding: 16px 8px 8px 0;
   border-top: 1px solid #cbd6e5;
   scroll-snap-align: start;
   display: flex;
@@ -68,7 +68,6 @@
   align-items: center;
   gap: 12px;
   margin-top: 0;
-  padding-top: 0;
 }
 .author strong {
   display: block;
@@ -94,16 +93,13 @@
   line-height: 1.6;
   color: var(--muted);
 }
-.controls p span {
-  display: block;
-}
 .controls > div {
   display: flex;
   gap: 8px;
 }
 .controls button {
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   border: 1px solid #c9d8e9;
   border-radius: 8px;
   background: white;
@@ -121,35 +117,18 @@
   background: #eaf3ff;
 }
 @media (max-width: 900px) {
-  .inner {
-    padding-inline: var(--gutter);
-  }
-  .review {
-    flex-basis: calc((100% - 20px) / 2);
-  }
+  .review { flex-basis: calc((100% - 20px) / 2); }
 }
+
+.section .source { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.controls p { font-variant-numeric: tabular-nums; }
+.track:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (max-width: 600px) {
-  .section {
-    padding-block: 36px;
-  }
-  .inner {
-    padding-inline: var(--gutter);
-  }
-  .heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-  .review {
-    flex-basis: 88%;
-    padding: 16px 10px 6px 0;
-  }
-  .controls {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .controls > div {
-    margin-left: auto;
-  }
+  .section { padding-block: 28px; }
+  .review { flex-basis: 100%; padding: 14px 0 2px; }
+  .review blockquote { font-size: 17px; margin: 8px 0 12px; }
+  .author > div { display: flex; gap: 6px 12px; align-items: baseline; flex-wrap: wrap; }
+  .heading > a { font-size: 13px; }
+  .heading { margin-bottom: 8px; }
+  .controls { margin-top: 2px; gap: 8px; }
 }

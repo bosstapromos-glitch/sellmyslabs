@@ -130,7 +130,7 @@ export default function OfferReview({ token, initialOffer }) {
           </p>
         </div>
       ) : (
-        !responseMode && <a className="text-link response-link" href="#respond">Go to response options</a>
+        !responseMode && <a className="text-link response-link" href="#respond">Accept, counter or decline</a>
       )}
       {offer.acceptedAt && offer.isCurrent && <ShippingPanel token={token} />}
       {offer.response && <h2>Original offer</h2>}

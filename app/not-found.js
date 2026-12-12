@@ -15,8 +15,8 @@ export default function NotFound() {
           <a className="button" href="/">
             Back to home
           </a>
-          <a className="text-link" href="/sell">
-            Request an offer
+          <a className="text-link" href="/sell?method=direct">
+            Get an offer
           </a>
         </div>
       </main>

@@ -52,9 +52,10 @@ export default async function Page({ params, searchParams }) {
             <p>
               {unavailable
                 ? "Please try opening the link again. Your purchase has not been changed."
-                : "Open the complete link from your offer email, or contact the shop for help."}
+                : "Check your account for the latest offer or open the full link in your email."}
             </p>
-            <a className="button secondary" href={BUSINESS.phoneHref}>
+            {!fromAccount && <a className="button" href="/account">Your requests</a>}{" "}
+            <a className="plain-button" href={BUSINESS.phoneHref}>
               Call {BUSINESS.phone}
             </a>
           </>

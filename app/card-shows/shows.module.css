@@ -1,13 +1,13 @@
 .page {
   max-width: var(--measure);
-  padding-block: 48px 72px;
+  padding-block: 44px 56px;
 }
 .intro {
   max-width: 690px;
   margin-bottom: 24px;
 }
 .intro h1 {
-  font-size: clamp(34px, 5vw, 52px);
+  font-size: clamp(32px, 5vw, 46px);
   line-height: 1.08;
   margin-bottom: 18px;
 }
@@ -203,7 +203,7 @@
 }
 @media (max-width: 540px) {
   .page {
-    padding-block: 20px 48px;
+    padding-block: 28px 36px;
   }
   .intro {
     margin-bottom: 24px;
@@ -213,7 +213,8 @@
     font-size: 16px;
   }
   .filters {
-    gap: 16px 12px;
+    gap: 12px;
+    padding-block: 18px;
   }
   .search,
   .filters button {
@@ -222,7 +223,7 @@
   .event {
     grid-template-columns: 46px 1fr;
     gap: 16px;
-    padding-block: 24px;
+    padding-block: 18px;
   }
   .details h3 {
     font-size: 19px;
@@ -248,3 +249,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.event { min-width: 0; }
+.details { min-width: 0; overflow-wrap: anywhere; }
+.resultsHeading a { flex-shrink: 0; }
+@media (max-width: 540px) {
+  .intro h1 { margin-bottom: 8px; }
+  .resultsHeading { margin-top: 20px; }
+  .notice { line-height: 1.5; }
+  .pagination { font-size: 13px; }
+  .pagination a { padding-inline: 10px; }
+}
+.filters input { scroll-margin-block-start: 140px; }
+.backToSearch {
+  color: var(--blue-ink);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.backToSearch:hover { text-decoration: underline; }

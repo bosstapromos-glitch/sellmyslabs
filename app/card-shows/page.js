@@ -25,7 +25,9 @@ export const metadata = {
 export default async function CardShows({ searchParams }) {
   const [params, data] = await Promise.all([searchParams, loadShowDirectory()]);
   const today = directoryDay();
-  const result = selectShows(data.shows, params, today);
+  const archiveOnly = data.shows.length > 0 && !data.shows.some(show => show.date >= today);
+  const result = selectShows(data.shows, archiveOnly && !params.when
+    ? { ...params, when: "past" } : params, today);
   const regions = [
     ...new Map(
       data.shows
@@ -33,13 +35,16 @@ export default async function CardShows({ searchParams }) {
         .map((s) => [s.region, s.regionLabel]),
     ).entries(),
   ].sort((a, b) => a[1].localeCompare(b[1]));
-  const hasUpcoming = data.shows.some((show) => show.date >= today);
+  const hasUpcoming = !archiveOnly && data.shows.length > 0;
   return (
     <>
       <Header />
       <main id="main" className={`wrap ${styles.page}`}>
         <div className={styles.intro}>
           <h1>Card show directory</h1>
+          {archiveOnly && result.when === "past" && (
+            <p className={styles.notice}>No upcoming dates are listed. Search past shows by venue, city or name.</p>
+          )}
         </div>
         {data.unavailable ? (
           <section className={styles.empty} aria-labelledby="unavailable-title">
@@ -65,6 +70,7 @@ export default async function CardShows({ searchParams }) {
                 Search shows
                 <input
                   type="search"
+                  id="show-search"
                   name="q"
                   defaultValue={result.q}
                   maxLength={100}
@@ -98,16 +104,15 @@ export default async function CardShows({ searchParams }) {
                 {result.when === "past" ? "Past shows" : "Upcoming shows"}{" "}
                 <span>({result.total.toLocaleString("en-US")})</span>
               </h2>
-              {(result.q || result.region || result.when === "past") && (
+              {(result.q || result.region || (result.when === "past" && !archiveOnly)) && (
                 <a className="text-link" href="/card-shows">
                   Reset filters
                 </a>
               )}
             </div>
-            {result.when === "past" && (
+            {result.when === "past" && !archiveOnly && (
               <p className={styles.notice}>
-                These dates have passed. Past listings don’t confirm a future
-                event.
+                Past listings don’t confirm a future event.
               </p>
             )}
             {!result.shows.length ? (
@@ -126,7 +131,7 @@ export default async function CardShows({ searchParams }) {
                   className="button secondary"
                   href={
                     result.when === "upcoming" && !hasUpcoming
-                      ? "/card-shows?when=past"
+                      ? showDirectoryUrl({ ...result, when: "past", page: 1 })
                       : showDirectoryUrl({ when: result.when })
                   }
                 >
@@ -232,6 +237,9 @@ export default async function CardShows({ searchParams }) {
                 )}
               </nav>
             )}
+            {result.shows.length > 4 && (
+              <a className={styles.backToSearch} href="#show-search">Back to search</a>
+            )}
           </>
         )}
         <aside className={styles.source}>
@@ -243,9 +251,7 @@ export default async function CardShows({ searchParams }) {
               : ""}
           </p>
           <p>
-            Confirm dates, hours and admission with the organizer before making
-            travel plans. Listings do not imply SellMySlabs is hosting or
-            attending.
+            Confirm details with the organizer before traveling. Listings don’t imply we host or attend the event.
           </p>
         </aside>
       </main>

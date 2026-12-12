@@ -117,7 +117,7 @@ export default function ConsignmentReview({ token, initialOffer }) {
           in your account or contact the shop.
         </div>
       ) : (
-        !responseMode && <a className="text-link response-link" href="#respond">Go to response options</a>
+        !responseMode && <a className="text-link response-link" href="#respond">{s.kind === "sale" ? "Accept, counter or decline" : "Accept, request changes or decline"}</a>
       )}
       {offer.response && <h2>Original {label}</h2>}
       <ConsignmentOfferDetails snapshot={s} />

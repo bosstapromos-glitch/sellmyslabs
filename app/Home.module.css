@@ -158,34 +158,25 @@
 .paths { padding-left: 12%; border-left: 1px solid var(--line); }
 .paths article + article { margin-top: 18px; }
 .shop {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 80px;
-}
-.shop p {
-  max-width: 420px;
-}
-.shopDetails {
-  font-style: normal;
-  padding-left: 32px;
-  border-left: 1px solid var(--line);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
 }
-.shopDetails strong {
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 600;
-}
-.shopDetails p {
-  margin: 10px 0;
-}
-.shopDetails > a {
+.shop h2 { margin-bottom: 12px; }
+.shop address { font-style: normal; font-size: 16px; line-height: 1.55; }
+.shop address strong { display: block; font-weight: 550; }
+.shop address a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
+.shopDetails { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; }
+.shopDetails :global(.button.secondary) { font-size: 14px; min-height: 46px; padding: 10px 16px; }
 .reviews {
   border-block: 1px solid var(--line);
 }
@@ -235,21 +226,6 @@
   max-width: 72ch;
   margin: 0 28px 20px 0;
 }
-.shows {
-  border-top: 1px solid var(--line);
-  padding-block: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-.shows h2 {
-  font-size: 20px;
-  margin: 0;
-}
-.shows a {
-  flex-shrink: 0;
-}
 .final {
   padding: 48px 0;
   background: var(--wash);
@@ -264,14 +240,7 @@
 .home :global(.site-footer) {
   background: white;
 }
-.home :global(.site-footer h2) {
-  font-size: 14px;
-  letter-spacing: 0;
-  margin: 10px 0 20px;
-}
-.home :global(.site-footer p) {
-  font-size: 13px;
-}
+.home :global(.site-footer p) { font-size: 14px; }
 
 @media (max-width: 1000px) {
   .desktopNav { gap: 16px; }
@@ -279,7 +248,7 @@
   .hero { column-gap: 20px; }
   .heroActions { gap: 12px; }
   .heroActions :global(.button) { min-width: 0; padding-inline: 18px; }
-  .shop { gap: 40px; }
+  .shop { gap: 20px; }
 }
 @media (max-width: 820px) {
   .headerInner {
@@ -365,36 +334,21 @@
   .graderLogos { width: min(100%, 390px); display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; gap: 20px; justify-items: center; }
   .processGrid { grid-template-columns: minmax(0,1fr); gap: 26px; margin-top: 24px; }
   .steps li { padding-left: 36px; }
-  .paths { padding: 24px 0 0; border: 0; border-top: 1px solid var(--line); }
-  .shop {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .shopDetails {
-    padding: 20px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .shop p,
-  .shopDetails p {
-    font-size: 15px;
-  }
+  .steps li + li { margin-top: 18px; }
+  .process h3 { font-size: 18px; margin-bottom: 4px; }
+  .process p { font-size: 15px; }
+  .paths { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); }
+  .shop { gap: 12px; }
+  .shop address { font-size: 15px; }
+  .shopDetails .quietLink { font-size: 14px; }
   .faq summary {
     gap: 18px;
-  }
-  .shows {
-    margin-inline: 22px;
-    width: calc(100% - 44px);
-    padding: 20px 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
   }
   .final {
     padding-block: 36px;
   }
   .final h2 {
-    font-size: 28px;
+    font-size: 24px;
     margin-bottom: 20px;
   }
   .final :global(.button) {
@@ -412,6 +366,9 @@
     width: 22px;
   }
   .heroActions { gap: 8px; }
+  .heroActions .quietLink { font-size: 13px; }
+  .shopDetails { gap: 4px 12px; }
+  .shopDetails :global(.button.secondary) { padding-inline: 9px; }
   .heroActions :global(.button) { padding-inline: 10px; }
   .graderLogos {
     gap: 10px;

@@ -12,20 +12,36 @@ const date = (value) =>
     timeZone: "America/Boise",
   });
 
+// Cards are equally sized. Measure once per resize, then read only scrollLeft.
+function reviewLayout(element) {
+  const first = element.firstElementChild;
+  if (!first) return { pitch: 1, count: 0 };
+  const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
+  const pitch = first.getBoundingClientRect().width + gap || 1;
+  return { pitch, count: Math.max(1, Math.round((element.clientWidth + gap) / pitch)) };
+}
+
 export default function GoogleReviews() {
   const track = useRef(null);
-  const [edges, setEdges] = useState({ first: true, last: false });
+  const [range, setRange] = useState({ start: 1, end: 1 });
   useEffect(() => {
     const element = track.current;
+    let layout;
     const update = () => {
-      const first = element.scrollLeft < 4;
-      const last = element.scrollLeft + element.clientWidth >= element.scrollWidth - 4;
-      setEdges((old) => old.first === first && old.last === last ? old : { first, last });
+      const { pitch, count } = layout;
+      const total = element.childElementCount;
+      const first = Math.max(0, Math.min(total - count, Math.round(element.scrollLeft / pitch)));
+      const start = first + 1, end = Math.min(total, first + count);
+      setRange(old => old.start === start && old.end === end ? old : { start, end });
     };
+    const measure = () => {
+      layout = reviewLayout(element);
+      update();
+    };
+    measure();
     element.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
-    update();
     return () => {
       element.removeEventListener("scroll", update);
       observer.disconnect();
@@ -33,10 +49,7 @@ export default function GoogleReviews() {
   }, []);
   function move(direction) {
     const element = track.current;
-    const item = element.firstElementChild;
-    const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
-    const pitch = item.getBoundingClientRect().width + gap;
-    const count = Math.max(1, Math.floor((element.clientWidth + gap) / pitch));
+    const { pitch, count } = reviewLayout(element);
     element.scrollBy({
       left: direction * pitch * count,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -52,11 +65,9 @@ export default function GoogleReviews() {
     >
       <div className={styles.inner}>
         <div className={styles.heading}>
-          <div>
-            <h2 id="reviews-heading">Google reviews</h2>
-          </div>
-          <a href={BUSINESS.google} target="_blank" rel="noreferrer">
-            Read on Google
+          <h2 id="reviews-heading">Google reviews</h2>
+          <a aria-label="View all reviews on Google" href={BUSINESS.google} target="_blank" rel="noreferrer">
+            View all
           </a>
         </div>
         <div
@@ -64,7 +75,7 @@ export default function GoogleReviews() {
           ref={track}
           tabIndex={0}
           role="region"
-          aria-label="Customer reviews; scroll to browse"
+          aria-label="Customer reviews"
           id="review-list"
         >
           {snapshot.reviews.map((review) => (
@@ -96,17 +107,15 @@ export default function GoogleReviews() {
           ))}
         </div>
         <div className={styles.controls}>
-          <p>
-            {snapshot.reviews.length} excerpts · Updated{" "}
-            {date(snapshot.fetchedAt)}
-
+          <p role="status" aria-atomic="true">
+            {range.start}{range.end > range.start && `–${range.end}`} of {snapshot.reviews.length}
           </p>
           <div>
             <button
               type="button"
               aria-controls="review-list"
               aria-label="Previous reviews"
-              disabled={edges.first}
+              disabled={range.start === 1}
               onClick={() => move(-1)}
             >
               Previous
@@ -115,13 +124,14 @@ export default function GoogleReviews() {
               type="button"
               aria-controls="review-list"
               aria-label="Next reviews"
-              disabled={edges.last}
+              disabled={range.end === snapshot.reviews.length}
               onClick={() => move(1)}
             >
               Next
             </button>
           </div>
         </div>
+        <p className={styles.source}>Review excerpts updated {date(snapshot.fetchedAt)}</p>
       </div>
     </section>
   );

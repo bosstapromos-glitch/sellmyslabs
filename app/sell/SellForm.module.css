@@ -49,14 +49,14 @@
   list-style: none;
   gap: 16px;
   padding: 0;
-  margin: 20px 0 24px;
+  margin: 18px 0 12px;
 }
 .progress li {
   display: flex;
   align-items: center;
   gap: 8px;
   border-top: 2px solid var(--line);
-  padding-top: 12px;
+  min-height: 46px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -570,6 +570,9 @@
   font-size: 12px;
 }
 .accountDraft a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -589,7 +592,7 @@
     font-size: 15px;
   }
   .progress {
-    margin-block: 24px 18px;
+    margin-block: 16px 12px;
   }
   .progress li {
     gap: 6px;
@@ -654,3 +657,46 @@
 }
 
 .draftStatus[hidden] { display: none; }
+
+.progress button {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  font: inherit;
+  background: transparent;
+  color: var(--blue-ink);
+}
+.progress button span { background: var(--sky); }
+.progress button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.root progress { display: block; width: 100%; height: 6px; accent-color: var(--blue); }
+.root .sectionHeading { align-items: center; }
+.root .sectionHeading h2 { margin-bottom: 0; }
+.item .sectionHeading :global(.plain-button) { padding-inline: 6px; font-size: 13px; }
+@media (max-width: 600px) {
+  .itemActions { gap: 4px 14px; align-items: center; }
+  .itemActions > :global(.button) { min-height: 44px; font-size: 14px; padding: 10px 12px; }
+  .import summary { font-size: 14px; }
+  .root .draftStatus { margin-top: 12px; }
+  .root .sectionHeading { margin-bottom: 12px; }
+  .root .item .sectionHeading { margin-bottom: 6px; }
+  .root .section { margin-top: 18px; padding-top: 20px; }
+  .root .actions { margin-top: 20px; padding-top: 16px; }
+}
+
+/* Review is read-only. Keep the larger thumbnails and remove targets when editing. */
+.photoList[data-review] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: 12px;
+}
+.photoList[data-review] .photoCaption { justify-content: center; padding-block-start: 4px; }
+@media (max-width: 640px) {
+  .photoList[data-review] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 374px) {
+  .photoList[data-review] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

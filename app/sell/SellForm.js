@@ -16,7 +16,8 @@ import {
   emptyCard,
   emptyDraft,
   restoreDraft,
-  hasDraftContent,
+  hasCollectionDetails,
+  initialSaleMethod,
 } from "../../lib/draft";
 import { requestJSON } from "../../lib/request-json";
 import useUnsavedChanges from "../components/useUnsavedChanges";
@@ -106,7 +107,7 @@ export default function SellForm() {
         preparing ||
         importing ||
         savingPhotos ||
-        (!account.active && !draftAvailable && hasDraftContent(draft))),
+        (!account.active && !draftAvailable && hasCollectionDetails(draft, photos.length))),
   );
 
   useEffect(() => {
@@ -130,16 +131,11 @@ export default function SellForm() {
         if (active) setDraftAvailable(false);
       }
       if (!active) return;
-      if (
-        !hasDraftContent(saved) &&
-        new URLSearchParams(window.location.search).get("method") ===
-          "consignment"
-      )
-        saved.saleMethod = "consignment";
-      setDraft(saved);
+      const method = new URLSearchParams(window.location.search).get("method");
       try {
         const result = await loadDraftPhotos(saved.id);
         if (!active) return;
+        saved.saleMethod = initialSaleMethod(saved, method, result.photos.length);
         setPhotos(result.photos);
         if (result.expired)
           setDraftNotice(
@@ -147,8 +143,12 @@ export default function SellForm() {
           );
       } catch {
         if (active) setPhotoStorageAvailable(false);
+        saved.saleMethod = initialSaleMethod(saved, method, 0);
       }
-      if (active) setReady(true);
+      if (active) {
+        setDraft(saved);
+        setReady(true);
+      }
     }
     restore();
     return () => {
@@ -298,6 +298,8 @@ export default function SellForm() {
     try {
       if (file.size > 200000) throw Error("Please keep the CSV below 200 KB.");
       const items = importCards(await file.text());
+      if (hasCollectionDetails({ ...emptyDraft(), cards: draft.cards }) &&
+          !window.confirm(`Replace your current item list with ${items.length} imported ${items.length === 1 ? "item" : "items"}? Your photos and contact details will stay.`)) return;
       update("cards", items);
       setExpandedItem(0);
       setErrors({});
@@ -375,7 +377,7 @@ export default function SellForm() {
               : "Please wait for an accepted offer and confirmed shipping details before sending any items."}
           </p>
 
-          <p>Sign in with the same email to track your request.</p>
+          {!account.user && <p>Sign in with the same email to track your request.</p>}
           <a className="button" href="/account">
             Track your request
           </a>
@@ -400,8 +402,11 @@ export default function SellForm() {
             className={index <= step ? styles.reached : ""}
             aria-current={index === step ? "step" : undefined}
           >
-            <span>{index + 1}</span>
-            {label}
+            {index < step ? (
+              <button type="button" disabled={working} onClick={() => move(index)} aria-label={`Return to ${label.toLowerCase()}`}>
+                <span>{index + 1}</span>{label}
+              </button>
+            ) : <><span>{index + 1}</span>{label}</>}
           </li>
         ))}
       </ol>
@@ -469,17 +474,13 @@ export default function SellForm() {
                   className={styles.consignmentInfo}
                   aria-label="About consignment"
                 >
-                  <p>Set a target price before fees. You approve buyer offers.</p>
+                  <p>Set prices before fees. You approve the arrangement and buyer offers.</p>
                   <details>
                     <summary>Rates, fees and payment</summary>
                     <p>{CONSIGNMENT_APPROVAL}</p>
                     <ConsignmentRates />
                     <p>{CONSIGNMENT_PAYMENT}</p>
-                  <p className={styles.hint}>
-                    Your target is the sale price before fees and our share. A
-                    higher return or a sale isn’t guaranteed. We confirm
-                    arrangements before you send items.
-                  </p>
+                    <p className={styles.hint}>A sale or higher payout isn’t guaranteed. Confirm delivery with us before shipping.</p>
                   </details>
                 </section>
               )}
@@ -775,7 +776,7 @@ export default function SellForm() {
                   Add another item
                 </button>
                 <details className={styles.import}>
-                  <summary>Import a spreadsheet</summary>
+                  <summary>Import CSV</summary>
                   <p className={styles.hint}>
                     Use our{" "}
                     <a
@@ -785,8 +786,7 @@ export default function SellForm() {
                     >
                       CSV template
                     </a>{" "}
-                    for up to 50 items. Importing replaces your item list;
-                    contact details and photos stay attached.
+                    for up to 50 items. Replace the sample rows and include a certification number for each graded card.
                   </p>
                   <Field id="csv" label="Choose CSV file" optional>
                     <input
@@ -856,10 +856,15 @@ export default function SellForm() {
                     {errors.photos}
                   </p>
                 )}
+                {preparing && photoProgress && (
+                  <progress aria-label="Photo upload" value={photoProgress.current - 1} max={photoProgress.total} />
+                )}
                 <p className={styles.hint} role="status">
                   {preparing
                     ? `Uploading photo ${photoProgress?.current || 1} of ${photoProgress?.total || 1}…`
-                    : `${photos.length} of ${MAX_SUBMISSION_PHOTOS} photos uploaded privately. JPG, PNG, WebP or iPhone HEIC.`}
+                    : photos.length
+                      ? `${photos.length} of ${MAX_SUBMISSION_PHOTOS} photos uploaded privately.`
+                      : `Up to ${MAX_SUBMISSION_PHOTOS} photos · JPG, PNG, WebP or HEIC`}
                 </p>
                 {!!photos.length && (
                   <PhotoList
@@ -896,7 +901,7 @@ export default function SellForm() {
                   id="askingTotal"
                   label="Total asking price (USD)"
                   optional
-                  hint="Leave blank if you’re open to an offer."
+                  hint={consignment ? "Enter the total before fees, or leave blank." : "Leave blank if you’re open to an offer."}
                   error={errors.askingTotal}
                 >
                   <input
@@ -1170,7 +1175,7 @@ export default function SellForm() {
           </div>
         </fieldset>
       </form>
-      <div className={styles.draftStatus} hidden={account.blocked}>
+      <div className={styles.draftStatus} hidden={account.blocked || (!account.active && !hasCollectionDetails(draft, photos.length) && draftAvailable)}>
         {!account.active && !draftAvailable && (
           <p className={styles.hint} role="alert">
             This browser cannot save your draft. Keep this page open until you
@@ -1183,7 +1188,7 @@ export default function SellForm() {
           disabled={working || !ready}
           onClick={async () => {
             if (
-              (hasDraftContent(draft) || photos.length) &&
+              (account.active || hasCollectionDetails(draft, photos.length)) &&
               !window.confirm(
                 "Clear all request details and attached photos? This cannot be undone.",
               )
@@ -1210,7 +1215,7 @@ export default function SellForm() {
             } catch {}
             setSavingPhotos(false);
             setDraftNotice("");
-            setDraft({ ...emptyDraft(), id: crypto.randomUUID() });
+            setDraft({ ...emptyDraft(), saleMethod: draft.saleMethod, id: crypto.randomUUID() });
             setPhotos([]);
             setExpandedItem(0);
             move(0);

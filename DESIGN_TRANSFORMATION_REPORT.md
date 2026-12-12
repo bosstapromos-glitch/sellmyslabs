@@ -119,3 +119,7 @@ Local branch `upgrade/collector-studio` in a separate checkout. Baseline `48368f
 1. Before release, use a private preview with test Clerk, isolated Neon and Blob, and a test mailbox. Verify email-code sign-in, owner routing, account draft listing and cross-device restoration, seller authorization, offer delivery and copies, signed decisions, tracking updates, inspection and payout status. Exercise the real third-party widgets and external links there. The disconnected accounts redirected to sign-in and private fixtures only exercised components. No real purchase agreement was created.
 2. Stress-test large collections and spreadsheet import on a physical low-memory iPhone. Include camera interruptions, offline recovery, keyboard obstruction, orientation changes, reduced motion and assistive technology. The single-image browser pass does not prove the 100-photo limit on every device.
 3. Confirm show data and review freshness. Collect field vitals and conversion evidence after an approved rollout. Keep the existing production release available for rollback. No production action has been taken.
+
+## Follow-up review of the deployed design
+
+See [the December 11 experience review](EXPERIENCE_REVIEW.md) for the next branch, its mobile upload walkthrough, portal changes, page coverage, comparisons and open release checks. The measurements above describe the earlier design release.

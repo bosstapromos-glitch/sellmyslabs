@@ -39,7 +39,7 @@ export default function ConsignmentApprovals({
                     : a.acceptedAt
                       ? `Accepted ${journeyTime(a.acceptedAt)} MT${a.isCurrent ? "" : " · Earlier record"}`
                       : closed
-                        ? "Request closed"
+                        ? "No response needed"
                         : "Ready for your review"}
                 </p>
                 <a

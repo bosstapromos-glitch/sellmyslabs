@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useEffectEvent, useCallback, useRef } from "react";
+import { inboxLabel } from "../../lib/inbox";
 import { requestJSON } from "../../lib/request-json";
 import { hasOwnerEdits, hasSellerContextEdits } from "../../lib/owner-edits";
 import useUnsavedChanges from "../components/useUnsavedChanges";
@@ -237,6 +238,7 @@ export default function Workspace({ authenticated }) {
         body: JSON.stringify({ id: selected.offer_email.id }),
       });
       setSelected((current) => ({ ...current, offer_email: data.offer_email }));
+      await refresh();
       setSaved(
         data.offer_email?.status === "sent"
           ? "Offer emailed to the seller."
@@ -302,9 +304,7 @@ export default function Workspace({ authenticated }) {
   if (!authenticated)
     return (
       <div>
-        <p>
-          We’ll email you a one-time sign-in link.
-        </p>
+        {!sent && <p>We’ll email you a one-time sign-in link.</p>}
         {sent ? (
           <div className="success" role="status">
             If this address has access, a sign-in link is on its way. Check your
@@ -346,7 +346,7 @@ export default function Workspace({ authenticated }) {
       </div>
     );
   const filtered = list.filter((s) =>
-    `${s.seller_name} ${s.id} ${s.status} ${saleMethodLabel(s.sale_method)}`
+    `${s.seller_name} ${s.id} ${s.status} ${inboxLabel(s)} ${saleMethodLabel(s.sale_method)}`
       .toLowerCase()
       .includes(filter.trim().toLowerCase()),
   );
@@ -359,6 +359,8 @@ export default function Workspace({ authenticated }) {
             className="admin-search"
             type="search"
             placeholder="Name, reference or status"
+            autoCapitalize="none"
+            spellCheck={false}
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           />
@@ -393,7 +395,7 @@ export default function Workspace({ authenticated }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Sign in in a new tab
+            Open sign-in in a new tab
           </a>
           , then return here. Your unsaved edits stay on this page.
         </div>
@@ -433,12 +435,12 @@ export default function Workspace({ authenticated }) {
             >
               <strong>{s.seller_name}</strong>
               <small>
+                {s.sale_method === "consignment" ? "Consignment · " : ""}
                 {s.id.slice(0, 8).toUpperCase()} · {new Date(s.created_at).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})} · {s.card_count}{" "}
                 {s.card_count === 1 ? "entry" : "entries"}
               </small>
-              <span className="badge">
-                {s.sale_method === "consignment" ? "Consignment · " : ""}
-                {s.status}
+              <span className="badge" data-attention={inboxLabel(s) === "Email failed" || undefined}>
+                {inboxLabel(s)}
               </span>
               {!s.notified_at && <small>Notification pending</small>}
             </button>
@@ -455,7 +457,11 @@ export default function Workspace({ authenticated }) {
                 <button
                   type="button"
                   className="button secondary small"
-                  onClick={() => setFilter("")}
+                  onClick={() => {
+                    setFilter("");
+                    const search = document.querySelector(".admin-search");
+                    if (search instanceof HTMLInputElement) search.focus();
+                  }}
                 >
                   Clear search
                 </button>
