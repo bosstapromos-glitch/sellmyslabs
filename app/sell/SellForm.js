@@ -420,7 +420,7 @@ export default function SellForm() {
           {draftNotice}
         </p>
       )}
-      {!ready && (
+      {(!ready || (account.blocked && account.loading)) && (
         <p className={styles.hint} role="status">
           Restoring your draft…
         </p>
@@ -431,7 +431,7 @@ export default function SellForm() {
           open until you send your request.
         </p>
       )}
-      <form ref={form} onSubmit={submit} noValidate aria-busy={working} hidden={account.blocked && !account.loading}>
+      <form ref={form} onSubmit={submit} noValidate aria-busy={working} hidden={account.blocked}>
         <fieldset className="form-fields" disabled={working || !ready}>
           {step === 0 && (
             <>
