@@ -25,8 +25,12 @@ const resultsFor = cache(async (params) => {
   return { data, archiveOnly, result };
 });
 
+const description = "Find sports card and Pokémon shows by city, state or venue. Check dates, hours and organizer links, or browse past events.";
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
+  // The unfiltered landing URL never depends on the remote feed.
+  if (!params.page && !params.region && !params.q && !params.when)
+    return publicMetadata("/card-shows", "Card Show Directory", description);
   const { result, archiveOnly } = await resultsFor(params);
   const filtered = Boolean(result.q || result.region);
   const archive = result.when === "past" && !(archiveOnly && result.page === 1);
@@ -38,7 +42,7 @@ export async function generateMetadata({ searchParams }) {
     (result.page > 1 ? ` – Page ${result.page}` : "");
   const meta = publicMetadata(canonical, title,
     archive ? "Browse previous trading card shows by date, city and venue. Check the directory for upcoming events."
-      : "Find sports card and Pokémon shows by city, state or venue. Check dates, hours and organizer links, or browse past events.");
+      : description);
   if (filtered || (params.page && String(result.page) !== params.page)) {
     return { ...meta, robots: { index: false, follow: true }, alternates: {} };
   }
