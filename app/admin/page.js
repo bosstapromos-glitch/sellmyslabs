@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { formatShowDate, loadShowDirectory, showCoverage } from "../../lib/card-shows";
+import { formatShowDate, directoryDay, showCoverage } from "../../lib/card-shows";
+import { loadPublishedDirectory } from "../../lib/show-store";
 import CustomerShell from "../components/CustomerShell";
 import styles from "./Admin.module.css";
 import { signedIn } from "../../lib/security";
@@ -12,13 +13,15 @@ export const metadata = {
 };
 export const dynamic = "force-dynamic";
 async function ShowReminder() {
-  const { shows } = await loadShowDirectory();
-  const { needsRefresh, through, days } = showCoverage(shows);
-  if (!needsRefresh || days > 7) return null;
+  const { shows, importedOn } = await loadPublishedDirectory();
+  const { through, days } = showCoverage(shows);
+  const stale = !importedOn || Date.parse(directoryDay()) - Date.parse(importedOn) > 2 * 86400000;
+  if (!stale && days > 7) return null;
   return (
     <p role="status" className={styles.showReminder}>
       <a className="text-link" href="/card-shows">Show directory</a>
-      {days < 0 ? " has no upcoming dates." : ` · Listings through ${formatShowDate(through)}. Update dates soon.`}
+      {days < 0 ? " has no upcoming dates. " : ` · Listings through ${formatShowDate(through)}. `}
+      Check the daily import in Vercel.
     </p>
   );
 }

@@ -4,15 +4,15 @@ import { Header, Footer } from "../components/Shell";
 import {
   directoryDay,
   formatShowDate,
-  loadShowDirectory,
   selectShows,
   showDirectoryUrl,
 } from "../../lib/card-shows";
+import { loadPublishedDirectory } from "../../lib/show-store";
 import styles from "./shows.module.css";
 
 // Metadata and page content must come from the same snapshot and local date.
 const directory = cache(async () => {
-  const data = await loadShowDirectory();
+  const data = await loadPublishedDirectory();
   const today = directoryDay();
   const archiveOnly = data.shows.length > 0 && !data.shows.some(show => show.date >= today);
   return { data, today, archiveOnly };

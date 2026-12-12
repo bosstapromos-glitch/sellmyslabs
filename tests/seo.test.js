@@ -54,9 +54,9 @@ test("imported archive keeps unique IDs and current reviewed links are organizer
   assert.equal(shows.filter(s=>s.website).length,raw.shows.filter(s=>s.website).length);
 });
 
-test("scheduled coverage check rejects missing or incorrect authorization and returns only public summaries", async () => {
+test("scheduled coverage check rejects missing or incorrect authorization and blocks preview writes", async () => {
   const secret = process.env.CRON_SECRET;
-  const original = globalThis.fetch;
+  const original = process.env.VERCEL_ENV;
   const run = (value = "") => GET(new Request("https://example.com/api/jobs/show-coverage",
     { headers: { authorization: value } }));
   try {
@@ -65,12 +65,13 @@ test("scheduled coverage check rejects missing or incorrect authorization and re
     process.env.CRON_SECRET = "local-coverage-fixture";
     assert.equal((await run()).status, 401);
     assert.equal((await run("Bearer wrong")).status, 401);
-    globalThis.fetch = async () => Response.json({ shows: [] });
+    process.env.VERCEL_ENV = "preview";
     const response = await run("Bearer local-coverage-fixture");
-    assert.equal(response.status, 200);
-    assert.deepEqual(Object.keys(await response.json()).sort(), ["days", "needsRefresh", "through"]);
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "Refresh unavailable" });
   } finally {
-    globalThis.fetch = original;
+    if (original === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = original;
     if (secret === undefined) delete process.env.CRON_SECRET;
     else process.env.CRON_SECRET = secret;
   }
